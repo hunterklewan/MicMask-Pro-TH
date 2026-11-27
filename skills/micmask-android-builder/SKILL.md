@@ -30,8 +30,9 @@ description: >-
 | `2.1.1-alpha.3-th-profiles` | `375ec28` | first fork, Thai + per-voice settings |
 | `2.1.1-alpha.5-th-profiles` | `eb22ee8` | alpha.4 + alpha.5 features |
 | `2.1.1-alpha.8-th-profiles` | `edaea53` | alpha.6/7/8 AEC + injection fixes |
+| `2.1.1-alpha.9-th-profiles` | `d9f2a51` | call re-takeover, backlog warmup, temp validation, NPU hysteresis + in-app repo |
 
-Always bump `versionCode` and `versionName` in `app/build.gradle.kts` before build.
+Always bump `versionCode` and `versionName` in `app/build.gradle.kts` before build. Upstream `main` moved to alpha.10 (`965161b`) after alpha.9; pin to the released commit when the user asks for a specific version.
 
 ## 3. Rebase + i18n merge
 
@@ -111,6 +112,12 @@ Check `micmask.settings` / `micmask.status` first.
 - If it is background murmur: gate is already near max at -38 dB; try -40, move mic closer, enable input denoise.
 - If it is another speaker: enroll voiceprint ~10 s and use 声纹门限 / 声纹聚焦 (alpha.6+ smoothing/double threshold, duck 20 dB instead of muting).
 
-## 10. Planned in-app model browser
+## 10. In-app model browser (implemented in alpha.9 fork)
 
-Upstream already has `设置 → 模型仓库` with search (`repoQuery`) and one-tap `downloadRepoModel`. Add a `models.json` manifest to the fork listing the 15 voices + base models, set it as a default repo, and separate model/junk folders so a version update can migrate models easily.
+- `设置 → 模型仓库` has search (`repoQuery`) and one-tap `downloadRepoModel`.
+- `MainViewModel.DEFAULT_REPOS` seeds two repos on first install: official `https://cnb.build/taocrypt/MicMask` (base models + official voices) and `https://raw.githubusercontent.com/hunterklewan/MicMask-Pro-TH/main/models.json` (14 community voices + Tsukuyomi).
+- `repoManifest` is merged, so base entries from the official repo are used when downloading a voice from the fork repo.
+- `ModelRepo.download` allows `.pth`/`.index`/`.zip` manifest entries; `downloadRepoModel` then calls `importModelFiles` on the downloaded raw files.
+- `importModelFiles` extracts `.pth`/`.index` entries from a downloaded ZIP into cache and queues them through the normal PthConvert/IndexConvert path, so a tap-to-download voice appears directly in 本地音色.
+- EakHRKModel source URL was never recorded; it still needs local import from the old phone copy.
+- In-place update keeps models/settings because package and signing key are unchanged; a clean install can restore everything from the in-app repo.
