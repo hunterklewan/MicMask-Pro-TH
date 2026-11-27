@@ -1213,5 +1213,15 @@
   "开启": "On",
   "系统权限模式": "System permission mode",
   "已开启：App 自带音频路由权限，不需要 Shizuku / Root": "On: MicMask holds the audio routing permission itself; no Shizuku / Root needed",
-  "已检测到系统权限，可开启": "System permission detected; you can turn this on"
+  "已检测到系统权限，可开启": "System permission detected; you can turn this on",
+  "按 −/+ 每次微调 0.1。实验功能，默认 0": "Use −/+ to nudge by 0.1. Experimental, default 0",
+  "音高不变，只改声音的厚薄：往右更细更亮，往左更厚更沉。按 −/+ 每次微调 0.1。实验功能，默认 0": "Keeps the pitch and only changes the timbre: right is thinner/brighter, left is thicker/deeper. Use −/+ to nudge by 0.1. Experimental, default 0",
+  "按音色保存设置": "Save settings for this voice",
+  "已为 {0} 保存设置": "Saved settings for {0}",
+  "按音色恢复设置": "Restore voice settings",
+  "此音色尚未保存设置": "No saved settings for this voice",
+  "音色设置": "Voice settings",
+  "模式": "Mode",
+  "音色/预设": "Voice / Preset",
+  "单击展开 · 双击打开 · 长按关闭": "Tap to expand · Double-tap to open · Long-press to close"
 }

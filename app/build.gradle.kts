@@ -11,11 +11,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.taocrypt.micmask"
+        applicationId = "com.taocrypt.micmask.profiles"
         minSdk = 26
         targetSdk = 34
-        versionCode = 155
-        versionName = "2.1.1-alpha.5"
+        versionCode = 156
+        versionName = "2.1.1-alpha.5-th-profiles"
         // Beacon 后台（公告 / 推荐位 / 匿名统计 / 反馈）：CI 从 Secrets 注入，源码与本地构建为空 → SDK 关闭
         fun env(k: String) = (System.getenv(k) ?: "").replace("\\", "").replace("\"", "")
         buildConfigField("String", "BEACON_URL", "\"${env("BEACON_URL")}\"")
