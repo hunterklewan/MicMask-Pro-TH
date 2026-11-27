@@ -274,8 +274,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         /** 结果历史保留条数（App 内副本，LRU） */
         const val MAX_RESULTS = 30
         @Volatile var current: MainViewModel? = null
-        /** 不内置任何模型仓库：用户在设置里填自己有权使用的仓库 */
-        const val DEFAULT_REPO = ""
+        /** 默认仓库：官方（基础模型+官方音色）+ 本 fork 的泰语/社区音色清单 */
+        const val DEFAULT_REPO = "https://cnb.build/taocrypt/MicMask"
+        val DEFAULT_REPOS = listOf(
+            RepoEntry(DEFAULT_REPO, "官方仓库"),
+            RepoEntry("https://raw.githubusercontent.com/hunterklewan/MicMask-Pro-TH/main/models.json", "Pro TH 音色"))
         /** 仓库列表：新键 repos（JSON），没有就沿用 alpha41 的 repoUrls 或更早的单个 repoUrl */
         fun loadRepos(ctx: android.content.Context): List<RepoEntry> {
             val sp = Prefs.main(ctx)
@@ -285,7 +288,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     .map { RepoEntry(it.optString("url"), it.optString("name"), it.optBoolean("on", true)) }.filter { it.url.isNotBlank() }
             } }
             val l = sp.getString("repoUrls", null)?.split('\n') ?: listOf(sp.getString("repoUrl", null).orEmpty())
-            return l.map { it.trim() }.filter { it.isNotEmpty() }.distinct().map { RepoEntry(it) }
+            val parsed = l.map { it.trim() }.filter { it.isNotEmpty() }.distinct().map { RepoEntry(it) }
+            return if (parsed.isEmpty()) DEFAULT_REPOS else parsed
         }
         /**
          * 无障碍**自动**触发时的外放时长（秒）。
@@ -542,7 +546,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         n++
                         _state.value = _state.value.copy(importDone = n)
                     }
-                    for (u in uris) {
+                    val queue = uris.toMutableList()
+                    var qi = 0
+                    while (qi < queue.size) {
+                        val u = queue[qi++]
                         val disp = queryName(u) ?: u.lastPathSegment.orEmpty()
                         val base = canon(disp.substringAfterLast('/'))
                         if (base.lowercase().endsWith(".zip")) {
@@ -551,7 +558,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                                     while (true) {
                                         val e = z.nextEntry ?: break
                                         val en = canon(e.name.substringAfterLast('/'))
-                                        if (!e.isDirectory && en in known) save(en, z)
+                                        when {
+                                            e.isDirectory -> Unit
+                                            en in known -> save(en, z)
+                                            en.lowercase().endsWith(".pth") || en.lowercase().endsWith(".index") -> {
+                                                val tmp = File(ctx.cacheDir, "repo_${System.currentTimeMillis()}_${qi}_$en")
+                                                tmp.outputStream().use { z.copyTo(it, 1 shl 20) }
+                                                queue += android.net.Uri.fromFile(tmp)
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -1997,6 +2012,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             } } finally { com.taocrypt.micmask.repo.DownloadService.stop(ctx) }
             _state.value = _state.value.copy(dlId = null, dlName = "",
                 toast = r.fold({ tr("已下载：{0}", m.name) }, { L.e("模型下载失败", it); tr("下载失败：{0}", it.message) }))
+            if (r.isSuccess) {
+                val raw = m.files.filter { f -> listOf(".pth", ".index", ".zip").any { f.name.lowercase().endsWith(it) } }
+                    .mapNotNull { f -> ModelStore.locate(ctx, f.name)?.let { android.net.Uri.fromFile(it) } }
+                if (raw.isNotEmpty()) importModelFiles(raw)
+            }
             if (r.isSuccess && m.name.isNotBlank()) ModelStore.voices(ctx).firstOrNull { it == m.id }?.let { ModelStore.setVoiceAlias(ctx, it, m.name) }
             refreshModels()
         }

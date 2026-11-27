@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "base": [],
+  "models": [
+    {
+      "id": "AnniePants",
+      "name": "แอนนี่",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "female",
+      "files": [
+        {
+          "name": "AnniePants_e1000_s4950.zip",
+          "url": "https://huggingface.co/notiscBalbalEko/myrvcmodel/resolve/main/AnniePants_e1000_s4950.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Thairaemon",
+      "name": "ไทยราเม็ง",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Thairaemon.zip",
+          "url": "https://huggingface.co/spongebobbletea/sponge/resolve/main/Thairaemon.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "OonoTsukuyo",
+      "name": "โอโนะ สึคุโยะ",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "OonoTsukuyo.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OonoTsukuyo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "LuffyJune",
+      "name": "ลัฟฟี่",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "male",
+      "files": [
+        {
+          "name": "LuffyJune.zip",
+          "url": "https://huggingface.co/Bxnus/LuffyJune/resolve/main/LuffyJune.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Prayuth",
+      "name": "ประยุทธ์",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "male",
+      "files": [
+        {
+          "name": "prayut000.zip",
+          "url": "https://huggingface.co/Stevenojob/prayut/resolve/main/prayut000.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Frieren",
+      "name": "ฟรีเรน",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Frieren.zip",
+          "url": "https://huggingface.co/orhay1/RVC_Frieren/resolve/main/Frieren.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Chiikawa",
+      "name": "จีอิคาวะ",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Chiikawa.zip",
+          "url": "https://huggingface.co/Utakatatata/rvc-Chiikawa/resolve/main/Chiikawa.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Nezuko",
+      "name": "เนซึโกะ",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "NezukoKamado-Rmvpe-135.zip",
+          "url": "https://huggingface.co/brookieisthatyou/NezukoKamado-RVCv2/resolve/main/NezukoKamado-Rmvpe-135.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Gojo",
+      "name": "โกโจ",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "male",
+      "files": [
+        {
+          "name": "GojoENG.zip",
+          "url": "https://huggingface.co/AshKetchupMustard/GojoEnglishDubRvcV2/resolve/main/GojoENG.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Nokotan",
+      "name": "โนโคตัน",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "nokotan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nokotan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Chuchu",
+      "name": "ชูชู",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "chuchu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chuchu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Momo",
+      "name": "โมโมะ",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "momo.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/momo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Paimon",
+      "name": "ไพมอน",
+      "author": " community RVC",
+      "desc": "RVC .pth + .index (กดโหลดแล้วแปลงเป็นโมเดลในแอปอัตโนมัติ)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "PaimonEN.zip",
+          "url": "https://huggingface.co/ClementineRVC/paimon/resolve/main/PaimonEN.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Tsukuyomi",
+      "name": "สึคุโยมิจัง",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC v1 48k 256d; index ต้องเป็น IVF-Flat",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Tsukuyomi.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi_contentvec_256/tsukuyomi48k-100.pth",
+          "sha256": "",
+          "size": 55130351
+        },
+        {
+          "name": "Tsukuyomi.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi_contentvec_256/tsukuyomi48k.0.index.bin",
+          "sha256": "",
+          "size": 317801566
+        }
+      ]
+    }
+  ]
+}

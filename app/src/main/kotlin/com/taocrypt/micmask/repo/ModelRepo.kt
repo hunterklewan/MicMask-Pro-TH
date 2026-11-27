@@ -182,7 +182,8 @@ object ModelRepo {
         } + m.files
         for (f in need) {
             val okName = f.name == f.name.substringAfterLast('/') &&
-                (f.name in ModelStore.required || f.name in ModelStore.optional || ModelStore.VOICE_RE.matches(f.name))
+                (f.name in ModelStore.required || f.name in ModelStore.optional || ModelStore.VOICE_RE.matches(f.name) ||
+                    listOf(".pth", ".index", ".zip").any { f.name.lowercase().endsWith(it) })
             require(okName) { tr("清单里的文件名不合法：{0}", f.name) }
         }
         val total = need.sumOf { it.size }.coerceAtLeast(1L)
