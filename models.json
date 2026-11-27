@@ -231,6 +231,4374 @@
           "size": 317801566
         }
       ]
+    },
+    {
+      "id": "sx_agnesdigital",
+      "name": "Agnesdigital",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "agnesdigital.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/agnesdigital.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_agnesdigital_sing",
+      "name": "Agnesdigital Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "agnesdigital_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/agnesdigital_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_airi",
+      "name": "Airi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "airi.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/airi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_airi_act2",
+      "name": "Airi Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "airi_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/airi_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_almondeye",
+      "name": "Almondeye",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "almondeye.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/almondeye.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_almondeye_sing",
+      "name": "Almondeye Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "almondeye_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/almondeye_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_alya",
+      "name": "Alya",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "alya.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/alya.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_amechan",
+      "name": "Amechan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "amechan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/amechan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ami_amami",
+      "name": "Ami Amami",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ami_amami.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ami_amami.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_amiamami_act2",
+      "name": "Amiamami Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "amiamami_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/amiamami_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_an",
+      "name": "An",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "an.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/an.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_an_act2",
+      "name": "An Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "an_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/an_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_an_act2_650e",
+      "name": "An Act2 650E",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "an_act2_650e.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/an_act2_650e.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_an_v2",
+      "name": "An V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "an_v2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/an_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_anri_rune",
+      "name": "Anri Rune",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "anri_rune.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/anri_rune.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_arale",
+      "name": "Arale",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "arale.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/arale.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_arale_klm",
+      "name": "Arale Klm",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "arale_klm.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/arale_klm.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_astonmachan",
+      "name": "Astonmachan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "astonmachan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/astonmachan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_astonmachan_sing",
+      "name": "Astonmachan Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "astonmachan_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/astonmachan_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ayase_yuu",
+      "name": "Ayase Yuu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ayase_yuu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ayase_yuu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_azuki",
+      "name": "Azuki",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "azuki.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/azuki.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_bashame_meme",
+      "name": "Bashame Meme",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "bashame_meme.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/bashame_meme.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_bobune_popuko",
+      "name": "Bobune Popuko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "bobune_popuko.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/bobune_popuko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_charlotte_jp",
+      "name": "Charlotte Jp",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "charlotte_jp.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/charlotte_jp.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chisaka_airi",
+      "name": "Chisaka Airi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chisaka_airi.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chisaka_airi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocola_act2",
+      "name": "Chocola Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocola_yagiyuki",
+      "name": "Chocola Yagiyuki",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_yagiyuki.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_yagiyuki.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocola_yagiyuki_act2",
+      "name": "Chocola Yagiyuki Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_yagiyuki_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_yagiyuki_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocola_yagiyuki_act2_32k",
+      "name": "Chocola Yagiyuki Act2 32K",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_yagiyuki_act2_32k.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_yagiyuki_act2_32k.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocola_yagiyuki_act2_full",
+      "name": "Chocola Yagiyuki Act2 Full",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_yagiyuki_act2_full.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_yagiyuki_act2_full.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocola_yagiyukiv2",
+      "name": "Chocola Yagiyukiv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_yagiyukiv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_yagiyukiv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chocolav2",
+      "name": "Chocolav2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocolav2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocolav2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chuchu",
+      "name": "Chuchu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chuchu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chuchu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_chuchu_mrf",
+      "name": "Chuchu Mrf",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chuchu_mrf.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chuchu_mrf.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_cinnamon",
+      "name": "Cinnamon",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "cinnamon.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/cinnamon.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_clara",
+      "name": "Clara",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "clara.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/clara.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_clara_act2",
+      "name": "Clara Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "clara_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/clara_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_coconut",
+      "name": "Coconut",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "coconut.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/coconut.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_coconutv2",
+      "name": "Coconutv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "coconutv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/coconutv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_copanorickey",
+      "name": "Copanorickey",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "copanorickey.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/copanorickey.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_copanorickey_sing",
+      "name": "Copanorickey Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "copanorickey_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/copanorickey_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_currenchan",
+      "name": "Currenchan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "currenchan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/currenchan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_currenchan_sing",
+      "name": "Currenchan Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "currenchan_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/currenchan_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_cyan_hijirikawa",
+      "name": "Cyan Hijirikawa",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "cyan_hijirikawa.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/cyan_hijirikawa.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_daiichiruby",
+      "name": "Daiichiruby",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daiichiruby.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daiichiruby.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_daiichiruby_sing",
+      "name": "Daiichiruby Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daiichiruby_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daiichiruby_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_daitakuhelios",
+      "name": "Daitakuhelios",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daitakuhelios.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daitakuhelios.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_daitakuhelios_sing",
+      "name": "Daitakuhelios Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daitakuhelios_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daitakuhelios_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_daitakuhelios_sing_v2",
+      "name": "Daitakuhelios Sing V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daitakuhelios_sing_v2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daitakuhelios_sing_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_daiwascarlet",
+      "name": "Daiwascarlet",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daiwascarlet.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daiwascarlet.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_dantsuflame",
+      "name": "Dantsuflame",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "dantsuflame.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/dantsuflame.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_dantsuflame_sing",
+      "name": "Dantsuflame Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "dantsuflame_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/dantsuflame_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_delmin",
+      "name": "Delmin",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "delmin.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/delmin.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_delminv2",
+      "name": "Delminv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "delminv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/delminv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_dizzy_act2",
+      "name": "Dizzy Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "dizzy_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/dizzy_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_dizzydokuro",
+      "name": "Dizzydokuro",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "dizzydokuro.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/dizzydokuro.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_eepysleepy",
+      "name": "Eepysleepy",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "eepysleepy.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/eepysleepy.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_eimi",
+      "name": "Eimi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "eimi.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/eimi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_emu",
+      "name": "Emu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "emu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/emu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_emu_act2",
+      "name": "Emu Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "emu_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/emu_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ena",
+      "name": "Ena",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ena.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ena.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_enya_ignis",
+      "name": "Enya Ignis",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "enya_ignis.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/enya_ignis.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_eyja",
+      "name": "Eyja",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "eyja.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/eyja.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_eyjafjalla",
+      "name": "Eyjafjalla",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "eyjafjalla.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/eyjafjalla.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fenomeno_sing",
+      "name": "Fenomeno Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fenomeno_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fenomeno_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fiveish",
+      "name": "Fiveish",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fiveish.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fiveish.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fraise_act2",
+      "name": "Fraise Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fraise_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fraise_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fusaichipandora",
+      "name": "Fusaichipandora",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fusaichipandora.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fusaichipandora.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fusaichipandora_sing",
+      "name": "Fusaichipandora Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fusaichipandora_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fusaichipandora_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fuuka",
+      "name": "Fuuka",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fuuka.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fuuka.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_fuukav2",
+      "name": "Fuukav2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fuukav2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fuukav2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_grampico",
+      "name": "Grampico",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "grampico.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/grampico.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_h2osakana",
+      "name": "H2Osakana",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "h2osakana.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/h2osakana.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hakui_koyori",
+      "name": "Hakui Koyori",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hakui_koyori.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hakui_koyori.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_haruka",
+      "name": "Haruka",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "haruka.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/haruka.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_haruka_act2",
+      "name": "Haruka Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "haruka_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/haruka_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hasegawa_e360",
+      "name": "Hasegawa E360",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hasegawa_e360.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hasegawa_e360.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hime_act2_1_sing",
+      "name": "Hime Act2.1 Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hime_act2.1_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hime_act2.1_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hime_act2",
+      "name": "Hime Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hime_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hime_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_himemiya_rie",
+      "name": "Himemiya Rie",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "himemiya_rie.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/himemiya_rie.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hinatsuki_mikan",
+      "name": "Hinatsuki Mikan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hinatsuki_mikan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hinatsuki_mikan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hinatsukimikan_act2",
+      "name": "Hinatsukimikan Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hinatsukimikan_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hinatsukimikan_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hishiakebono",
+      "name": "Hishiakebono",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hishiakebono.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hishiakebono.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_hishiakebono_sing",
+      "name": "Hishiakebono Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hishiakebono_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hishiakebono_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_homura_meganever",
+      "name": "Homura Meganever",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "homura_meganever.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/homura_meganever.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_howan",
+      "name": "Howan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "howan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/howan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_howanv2",
+      "name": "Howanv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "howanv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/howanv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ikuyo_kita",
+      "name": "Ikuyo Kita",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ikuyo_kita.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ikuyo_kita.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ikuyo_kita_act2",
+      "name": "Ikuyo Kita Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ikuyo_kita_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ikuyo_kita_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_jelly_act2",
+      "name": "Jelly Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "jelly_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/jelly_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_jellyhoshiumi",
+      "name": "Jellyhoshiumi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "jellyhoshiumi.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/jellyhoshiumi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kaede_akino",
+      "name": "Kaede Akino",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kaede_akino.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kaede_akino.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kanekolumi",
+      "name": "Kanekolumi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kanekolumi.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kanekolumi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kanekolumi_klm4",
+      "name": "Kanekolumi Klm4",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kanekolumi_klm4.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kanekolumi_klm4.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kangel",
+      "name": "Kangel",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kangel.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kangel.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kawakamiprincess",
+      "name": "Kawakamiprincess",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kawakamiprincess.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kawakamiprincess.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kawakamiprincess_lg2_9",
+      "name": "Kawakamiprincess Lg2.9",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kawakamiprincess_lg2.9.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kawakamiprincess_lg2.9.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kawakamiprincess_sing",
+      "name": "Kawakamiprincess Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kawakamiprincess_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kawakamiprincess_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kiritan",
+      "name": "Kiritan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kiritan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kiritan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kitasanblack",
+      "name": "Kitasanblack",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kitasanblack.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kitasanblack.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kitasanblack_sing",
+      "name": "Kitasanblack Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kitasanblack_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kitasanblack_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kohane",
+      "name": "Kohane",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kohane.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kohane.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kohane_act2",
+      "name": "Kohane Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kohane_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kohane_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kohane_act2_550e",
+      "name": "Kohane Act2 550E",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kohane_act2_550e.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kohane_act2_550e.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kokona",
+      "name": "Kokona",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kokona.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kokona.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_komachipanko",
+      "name": "Komachipanko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "komachipanko.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/komachipanko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_koshi_anko",
+      "name": "Koshi Anko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "koshi_anko.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/koshi_anko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_koshi_torako",
+      "name": "Koshi Torako",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "koshi_torako.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/koshi_torako.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_kyokov2",
+      "name": "Kyokov2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kyokov2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kyokov2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_lico",
+      "name": "Lico",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "lico.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/lico.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_lico_act2",
+      "name": "Lico Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "lico_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/lico_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_lico_ov2",
+      "name": "Lico Ov2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "lico_ov2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/lico_ov2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_lilith",
+      "name": "Lilith",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "lilith.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/lilith.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_lumi_act2",
+      "name": "Lumi Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "lumi_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/lumi_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_madokav3",
+      "name": "Madokav3",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "madokav3.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/madokav3.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_madokav4",
+      "name": "Madokav4",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "madokav4.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/madokav4.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_makino_ikumi",
+      "name": "Makino Ikumi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "makino_ikumi.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/makino_ikumi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mamiv2",
+      "name": "Mamiv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mamiv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mamiv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mamiv3",
+      "name": "Mamiv3",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mamiv3.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mamiv3.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_marimari",
+      "name": "Marimari",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "marimari.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/marimari.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_marveloussunday",
+      "name": "Marveloussunday",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "marveloussunday.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/marveloussunday.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_marveloussunday_sing",
+      "name": "Marveloussunday Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "marveloussunday_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/marveloussunday_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_masha",
+      "name": "Masha",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "masha.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/masha.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mashima_himeko",
+      "name": "Mashima Himeko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mashima_himeko.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mashima_himeko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mashima_himeko_v2",
+      "name": "Mashima Himeko V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mashima_himeko_v2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mashima_himeko_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mashimahimeko_act2",
+      "name": "Mashimahimeko Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mashimahimeko_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mashimahimeko_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_matikanefukukitaru",
+      "name": "Matikanefukukitaru",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "matikanefukukitaru.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/matikanefukukitaru.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_matikanefukukitaru_sing",
+      "name": "Matikanefukukitaru Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "matikanefukukitaru_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/matikanefukukitaru_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_matikanetannhauser_sing",
+      "name": "Matikanetannhauser Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "matikanetannhauser_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/matikanetannhauser_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mayano",
+      "name": "Mayano",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mayano.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mayano.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_meaty-chan_ai",
+      "name": "Meaty-Chan Ai",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "meaty-chan_ai.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/meaty-chan_ai.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_meatychan_act2_beta",
+      "name": "Meatychan Act2 Beta",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "meatychan_act2_beta.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/meatychan_act2_beta.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_meimei",
+      "name": "Meimei",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "meimei.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/meimei.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_memory",
+      "name": "Memory",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "memory.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/memory.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mimito_v2",
+      "name": "Mimito V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mimito_v2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mimito_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_minori",
+      "name": "Minori",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "minori.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/minori.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_minori_act2",
+      "name": "Minori Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "minori_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/minori_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_mizuki",
+      "name": "Mizuki",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "mizuki.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/mizuki.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_moa",
+      "name": "Moa",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "moa.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/moa.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_moa_act2",
+      "name": "Moa Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "moa_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/moa_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_moa_klm4_2",
+      "name": "Moa Klm4.2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "moa_klm4.2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/moa_klm4.2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_moa_mrf",
+      "name": "Moa Mrf",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "moa_mrf.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/moa_mrf.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_momo",
+      "name": "Momo",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "momo.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/momo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_momo_act2",
+      "name": "Momo Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "momo_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/momo_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_momo_ov2",
+      "name": "Momo Ov2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "momo_ov2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/momo_ov2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_muyu",
+      "name": "Muyu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "muyu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/muyu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_muyu_act2",
+      "name": "Muyu Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "muyu_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/muyu_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_muyuv2",
+      "name": "Muyuv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "muyuv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/muyuv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nagisav2",
+      "name": "Nagisav2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nagisav2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nagisav2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nanakoenina",
+      "name": "Nanakoenina",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nanakoenina.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nanakoenina.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nanamin",
+      "name": "Nanamin",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nanamin.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nanamin.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nasa",
+      "name": "Nasa",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nasa.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nasa.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nekoyamada_neko",
+      "name": "Nekoyamada Neko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nekoyamada_neko.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nekoyamada_neko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nekoyamada_nekov2",
+      "name": "Nekoyamada Nekov2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nekoyamada_nekov2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nekoyamada_nekov2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nene",
+      "name": "Nene",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nene.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nene.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nene_amano",
+      "name": "Nene Amano",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nene_amano.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nene_amano.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nijika",
+      "name": "Nijika",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nijika.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nijika.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nijika_act2",
+      "name": "Nijika Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nijika_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nijika_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nityanil",
+      "name": "Nityanil",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nityanil.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nityanil.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_no7_sing",
+      "name": "No7 Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "no7_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/no7_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_no7_sing_act2",
+      "name": "No7 Sing Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "no7_sing_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/no7_sing_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_no7_talk",
+      "name": "No7 Talk",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "no7_talk.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/no7_talk.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nokotan",
+      "name": "Nokotan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nokotan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nokotan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nokotan_endub",
+      "name": "Nokotan Endub",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nokotan_endub.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nokotan_endub.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nonoka_32k",
+      "name": "Nonoka 32K",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nonoka_32k.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nonoka_32k.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_nonokav2",
+      "name": "Nonokav2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nonokav2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nonokav2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_paramita",
+      "name": "Paramita",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "paramita.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/paramita.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_pokorakun",
+      "name": "Pokorakun",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "pokorakun.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/pokorakun.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_popuko_shunsukev2",
+      "name": "Popuko Shunsukev2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "popuko_shunsukev2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/popuko_shunsukev2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_reddesire",
+      "name": "Reddesire",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "reddesire.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/reddesire.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_reddesire_sing",
+      "name": "Reddesire Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "reddesire_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/reddesire_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_remilia_nephys",
+      "name": "Remilia Nephys",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "remilia_nephys.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/remilia_nephys.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_remiliav2",
+      "name": "Remiliav2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "remiliav2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/remiliav2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_retoree",
+      "name": "Retoree",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "retoree.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/retoree.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_retoree_mrf",
+      "name": "Retoree Mrf",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "retoree_mrf.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/retoree_mrf.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_roca_act2_1",
+      "name": "Roca Act2.1",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "roca_act2.1.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/roca_act2.1.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_roca_act2",
+      "name": "Roca Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "roca_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/roca_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_rocarourin",
+      "name": "Rocarourin",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "rocarourin.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/rocarourin.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_rosia",
+      "name": "Rosia",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "rosia.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/rosia.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ruhuyu",
+      "name": "Ruhuyu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ruhuyu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ruhuyu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_runie",
+      "name": "Runie",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "runie.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/runie.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_saki",
+      "name": "Saki",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "saki.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/saki.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_saki_act2",
+      "name": "Saki Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "saki_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/saki_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_saki_chan",
+      "name": "Saki Chan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "saki_chan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/saki_chan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sakurachiyoda",
+      "name": "Sakurachiyoda",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sakurachiyoda.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sakurachiyoda.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sakurachiyonoo",
+      "name": "Sakurachiyonoo",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sakurachiyonoo.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sakurachiyonoo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sakurachiyonoo_sing",
+      "name": "Sakurachiyonoo Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sakurachiyonoo_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sakurachiyonoo_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sakurano_mimito",
+      "name": "Sakurano Mimito",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sakurano_mimito.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sakurano_mimito.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_samsonbig",
+      "name": "Samsonbig",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "samsonbig.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/samsonbig.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_satonodiamond",
+      "name": "Satonodiamond",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "satonodiamond.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/satonodiamond.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_satonodiamond_sing",
+      "name": "Satonodiamond Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "satonodiamond_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/satonodiamond_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_saya",
+      "name": "Saya",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "saya.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/saya.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_seia",
+      "name": "Seia",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "seia.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/seia.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shabel_tonya",
+      "name": "Shabel Tonya",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shabel_tonya.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shabel_tonya.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shamiko",
+      "name": "Shamiko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shamiko.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shamiko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shamiko_act2",
+      "name": "Shamiko Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shamiko_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shamiko_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shamiko_ov2",
+      "name": "Shamiko Ov2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shamiko_ov2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shamiko_ov2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shamikov2",
+      "name": "Shamikov2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shamikov2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shamikov2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shigure",
+      "name": "Shigure",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shigure.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shigure.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shiina",
+      "name": "Shiina",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shiina.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shiina.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shiina_32k",
+      "name": "Shiina 32K",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shiina_32k.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shiina_32k.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shirosawa",
+      "name": "Shirosawa",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shirosawa.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shirosawa.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shizuku",
+      "name": "Shizuku",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shizuku.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shizuku.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_shizuku_act2",
+      "name": "Shizuku Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shizuku_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shizuku_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_silencesuzuka",
+      "name": "Silencesuzuka",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "silencesuzuka.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/silencesuzuka.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_smartfalcon",
+      "name": "Smartfalcon",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "smartfalcon.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/smartfalcon.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_smartfalcon_sing",
+      "name": "Smartfalcon Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "smartfalcon_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/smartfalcon_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_specialweek",
+      "name": "Specialweek",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "specialweek.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/specialweek.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_stillinlove",
+      "name": "Stillinlove",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "stillinlove.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/stillinlove.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_stillinlove_sing",
+      "name": "Stillinlove Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "stillinlove_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/stillinlove_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_stillinlove_sing_v2",
+      "name": "Stillinlove Sing V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "stillinlove_sing_v2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/stillinlove_sing_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sugakimary",
+      "name": "Sugakimary",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sugakimary.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sugakimary.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sunnyfunny",
+      "name": "Sunnyfunny",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sunnyfunny.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sunnyfunny.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_supercreek",
+      "name": "Supercreek",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "supercreek.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/supercreek.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_supercreek_sing",
+      "name": "Supercreek Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "supercreek_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/supercreek_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sweeptosho",
+      "name": "Sweeptosho",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sweeptosho.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sweeptosho.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_sweeptosho_sing",
+      "name": "Sweeptosho Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sweeptosho_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sweeptosho_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_tanukikouji_kinu",
+      "name": "Tanukikouji Kinu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "tanukikouji_kinu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/tanukikouji_kinu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_tanukikouji_kinuv2",
+      "name": "Tanukikouji Kinuv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "tanukikouji_kinuv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/tanukikouji_kinuv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_tran",
+      "name": "Tran",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "tran.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/tran.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_tsubameya_chiharu",
+      "name": "Tsubameya Chiharu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "tsubameya_chiharu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/tsubameya_chiharu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_tsubameya_chiharuv2",
+      "name": "Tsubameya Chiharuv2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "tsubameya_chiharuv2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/tsubameya_chiharuv2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_tsuina",
+      "name": "Tsuina",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "tsuina.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/tsuina.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_twinturbo",
+      "name": "Twinturbo",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "twinturbo.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/twinturbo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_ugallu",
+      "name": "Ugallu",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ugallu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/ugallu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_uni-chan",
+      "name": "Uni-Chan",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "uni-chan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/uni-chan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_uni-chan_angry",
+      "name": "Uni-Chan Angry",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "uni-chan_angry.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/uni-chan_angry.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_vanilla_act2",
+      "name": "Vanilla Act2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "vanilla_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/vanilla_act2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_viola",
+      "name": "Viola",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "viola.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/viola.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_vivlos",
+      "name": "Vivlos",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "vivlos.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/vivlos.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_vivlos_sing",
+      "name": "Vivlos Sing",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "vivlos_sing.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/vivlos_sing.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_wakou_minori",
+      "name": "Wakou Minori",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "wakou_minori.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/wakou_minori.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_wolfiesnore",
+      "name": "Wolfiesnore",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "wolfiesnore.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/wolfiesnore.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_yapdollar",
+      "name": "Yapdollar",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "yapdollar.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/yapdollar.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_yuki",
+      "name": "Yuki",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "yuki.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/yuki.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "sx_yuki_alt",
+      "name": "Yuki Alt",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "yuki_alt.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/yuki_alt.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_akeboshihimari",
+      "name": "Akeboshihimari",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "AkeboshiHimari.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/AkeboshiHimari.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_aronasynthesizer",
+      "name": "Aronasynthesizer",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "AronaSynthesizer.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/AronaSynthesizer.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_arona_president",
+      "name": "Arona President",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "Arona_President.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/Arona_President.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_chidorimichiru",
+      "name": "Chidorimichiru",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ChidoriMichiru.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/ChidoriMichiru.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_chidorimichiru_v2",
+      "name": "Chidorimichiru V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ChidoriMichiru_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/ChidoriMichiru_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_dainsleifjp",
+      "name": "Dainsleifjp",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "DainsleifJP.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/DainsleifJP.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_hayaseyuuka",
+      "name": "Hayaseyuuka",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "HayaseYuuka.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/HayaseYuuka.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_izayoinonomi",
+      "name": "Izayoinonomi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "IzayoiNonomi.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/IzayoiNonomi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_kinugawakasumi",
+      "name": "Kinugawakasumi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "KinugawaKasumi.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/KinugawaKasumi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_morikawatoshiyuki_v2",
+      "name": "Morikawatoshiyuki V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "MorikawaToshiyuki_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/MorikawaToshiyuki_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_nfshotpursuit_narrator",
+      "name": "Nfshotpursuit Narrator",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "NFSHotPursuit_Narrator.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/NFSHotPursuit_Narrator.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_nanagamirin",
+      "name": "Nanagamirin",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "NanagamiRin.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/NanagamiRin.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_nanagamirin_v2",
+      "name": "Nanagamirin V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "NanagamiRin_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/NanagamiRin_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_okiaoi",
+      "name": "Okiaoi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "OkiAoi.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OkiAoi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_okiaoi_v2",
+      "name": "Okiaoi V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "OkiAoi_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OkiAoi_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_okusoraayane",
+      "name": "Okusoraayane",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "OkusoraAyane.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OkusoraAyane.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_oonotsukuyo",
+      "name": "Oonotsukuyo",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "OonoTsukuyo.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OonoTsukuyo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_rikuhachimaaru",
+      "name": "Rikuhachimaaru",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "RikuhachimaAru.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/RikuhachimaAru.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_saibamomoi",
+      "name": "Saibamomoi",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "SaibaMomoi.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/SaibaMomoi.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_sayujp",
+      "name": "Sayujp",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "SayuJP.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/SayuJP.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_shiromiiori",
+      "name": "Shiromiiori",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "ShiromiIori.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/ShiromiIori.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_sorasakihina",
+      "name": "Sorasakihina",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "SorasakiHina.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/SorasakiHina.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_sunaookamishiroko",
+      "name": "Sunaookamishiroko",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "SunaookamiShiroko.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/SunaookamiShiroko.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_takanashihoshino",
+      "name": "Takanashihoshino",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "TakanashiHoshino.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/TakanashiHoshino.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_yuragimomoka",
+      "name": "Yuragimomoka",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "YuragiMomoka.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/YuragiMomoka.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "ry_yuragimomoka_v2",
+      "name": "Yuragimomoka V2",
+      "author": "community RVC",
+      "desc": "กดโหลดแล้วแปลงเป็นเสียงในแอปอัตโนมัติ",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "YuragiMomoka_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/YuragiMomoka_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "KikotoKurage",
+      "name": "黄琴海月",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "KikotoKurage.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_kurage_48k_256/kikoto_kurage.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "KikotoKurage.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_kurage_48k_256/added_IVF2997_Flat_nprobe_11.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "KikotoMahiro",
+      "name": "黄琴まひろ",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "KikotoMahiro.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_mahiro_48k_256/kikoto_mahiro.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "KikotoMahiro.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_mahiro_48k_256/added_IVF4833_Flat_nprobe_12.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "TokinaShigure",
+      "name": "刻鳴時雨",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "TokinaShigure.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tokina_sigure/Shigure.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "TokinaShigure.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tokina_sigure/added_IVF1572_Flat_nprobe_9.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Amitaro",
+      "name": "あみたろ",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Amitaro.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_contentvec_256/amitaro48k-100.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "Amitaro.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_contentvec_256/amitaro48k.0.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Amitaro_d",
+      "name": "あみたろ(d)",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Amitaro_d.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_hubertjp_768_default/amitaro_hubertjp_768_def-100.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "Amitaro_d.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_hubertjp_768_default/amitaro_hubertjp_768_def.0.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Amitaro_n",
+      "name": "あみたろ(n)",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Amitaro_n.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_hubertjp_768_nadare/amitaro_hubert_jp-100.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "Amitaro_n.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_hubertjp_768_nadare/amitaro_hubert_jp.0.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Amitaro_t",
+      "name": "あみたろ(t)",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Amitaro_t.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_hubertjp_768_tylor/amitaro_hubertjp_768_tylor-100.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "Amitaro_t.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_hubertjp_768_tylor/amitaro_hubertjp_768_tylor.0.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
+    },
+    {
+      "id": "Tsukuyomi_chan_d",
+      "name": "つくよみちゃん(d)",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC pth+index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Tsukuyomi_chan_d.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi-chan_hubertjp_768_default/tsukuyomi_hubertjp_768_def-100.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "Tsukuyomi_chan_d.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi-chan_hubertjp_768_default/tsukuyomi_hubertjp_768_def.0.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ]
     }
   ]
 }
