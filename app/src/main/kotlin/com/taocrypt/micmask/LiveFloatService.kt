@@ -72,6 +72,7 @@ class LiveFloatService : Service() {
     private lateinit var stat: TextView
     private lateinit var modeRow: LinearLayout
     private lateinit var presetRow: LinearLayout
+    private lateinit var profileRow: LinearLayout
     /** 普通模式（无 Shizuku）录播按钮：按住录音，松手转换并外放，上滑取消 */
     private lateinit var recBtn: TextView
     private lateinit var playBtn: TextView
@@ -79,6 +80,7 @@ class LiveFloatService : Service() {
     private lateinit var sfxRow: LinearLayout
     private var lastSfxKey = ""
     private var lastPresetKey = ""
+    private var lastProfileKey = ""
     private var lastStatT = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -141,6 +143,7 @@ class LiveFloatService : Service() {
         stat = TextView(this).apply { setTextColor(0xFFAAAAAA.toInt()); textSize = 10f * ps; typeface = Typeface.MONOSPACE; text = tr("读取中…") }
         modeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         presetRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        profileRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         recBtn = recButton()
         playBtn = playButton()
         recRow = LinearLayout(this).apply {
@@ -164,10 +167,13 @@ class LiveFloatService : Service() {
         val pw = panelW(); val ph = panelH()
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            addView(label(tr("模式")))
             addView(modeRow)
             addView(recRow)
-            addView(space(8)); addView(HorizontalScrollView(this@LiveFloatService).apply { isHorizontalScrollBarEnabled = false; addView(presetRow) })
-            addView(space(8)); addView(TextView(this@LiveFloatService).apply { text = tr("音效包"); setTextColor(0xFF999999.toInt()); textSize = 11f * ps })
+            addView(space(8)); addView(label(tr("音色/预设")))
+            addView(HorizontalScrollView(this@LiveFloatService).apply { isHorizontalScrollBarEnabled = false; addView(presetRow) })
+            addView(space(8)); addView(profileRow)
+            addView(space(8)); addView(label(tr("音效包")))
             addView(space(2)); addView(sfxRow)
         }
         bodyScroll = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFillViewport = false; addView(body) }
@@ -177,6 +183,7 @@ class LiveFloatService : Service() {
             layoutParams = LinearLayout.LayoutParams(pw, ph).apply { topMargin = dp(6) }
             addView(bodyScroll, scrollLp(ph))
             addView(space(8)); addView(bottomWrap)
+            addView(space(4)); addView(label(tr("单击展开 · 双击打开 · 长按关闭")))
         }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = if (dockRight) Gravity.END else Gravity.START; addView(ball); addView(panel)
@@ -189,6 +196,10 @@ class LiveFloatService : Service() {
     }
 
     private fun space(h: Int) = View(this).apply { layoutParams = LinearLayout.LayoutParams(1, sdp(h)) }
+    private fun label(t: String) = TextView(this).apply {
+        text = t; setTextColor(0xFF999999.toInt()); textSize = 11f * ps
+        setPadding(0, sdp(3), 0, sdp(2))
+    }
 
     /** 正在拖「⤡」缩放：期间不重排底栏；松手后 relayBottom 重排一次 */
     private var resizing = false
@@ -280,8 +291,8 @@ class LiveFloatService : Service() {
     /** 一级按钮（模式/启动停止/耳返）小圆角 R1，二级按钮（预设/音效等）胶囊 R2 */
     private fun chip(text: String, bg: Int, r: Int = R2, onLong: (() -> Unit)? = null, onClick: () -> Unit) = TextView(this).apply {
         if (onLong != null) setOnLongClickListener { onLong(); h.postDelayed({ refresh(true) }, 150); true }
-        this.text = text; setTextColor(Color.WHITE); textSize = 13f * ps; gravity = Gravity.CENTER
-        background = round(bg, r); setPadding(sdp(12), sdp(6), sdp(12), sdp(6))
+        this.text = text; setTextColor(Color.WHITE); textSize = 13.5f * ps; gravity = Gravity.CENTER
+        background = round(bg, r); setPadding(sdp(14), sdp(8), sdp(14), sdp(8)); minimumHeight = sdp(34)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = sdp(6) }
         setOnClickListener { onClick(); h.postDelayed({ refresh(true) }, 150) }
     }
@@ -514,6 +525,18 @@ class LiveFloatService : Service() {
                     cardPresets.forEach { (n, fx) -> presetRow.addView(chip(tr(n), if (n == sel) ACCENT else 0x33FFFFFF) { vm.applyFxPreset(2, n, fx) }) }
                     st.userPresets[2].orEmpty().forEach { p -> presetRow.addView(chip("★" + p.name, if (p.name == sel) ACCENT else 0x33FFFFFF) { vm.applyUserPreset(p) }) }
                 }
+            }
+        }
+        val pk = "${st?.liveVoice}|${st?.liveVoice?.let { vm?.voiceProfileSaved(it) }}"
+        if (force || pk != lastProfileKey) {
+            lastProfileKey = pk
+            profileRow.removeAllViews()
+            if (vm != null && st != null && st.liveVoice.isNotBlank()) {
+                val v = st.liveVoice
+                profileRow.addView(chip(tr("音色设置") + ": " + vm.voiceLabel(v), 0x33FFFFFF) { openApp() })
+                profileRow.addView(chip(tr("按音色保存设置"), 0x554682FF) { vm.saveVoiceProfile() })
+                if (vm.voiceProfileSaved(v)) profileRow.addView(chip(tr("按音色恢复设置"), 0x33FFFFFF) { vm.restoreVoiceProfile() })
+                profileRow.addView(chip(tr("设置"), 0x33FFFFFF) { openApp() })
             }
         }
     }

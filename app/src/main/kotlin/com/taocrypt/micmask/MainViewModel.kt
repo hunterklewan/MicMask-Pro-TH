@@ -1114,6 +1114,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             aiTier = prefs.getInt("ai_tier", 0), aiGate = migrateGate(),
             aiFeatTh = prefs.getInt("ai_feat_th", 3), aiSynTh = prefs.getInt("ai_syn_th", 4))
         syncTune()
+        runCatching { restoreVoiceProfile(_state.value.liveVoice, quiet = true) }
     }
     /** alpha.6：默认门限 -50 → -60，上限 -40。旧默认 -50 跟着改；高于 -40 的压到 -40（只迁移一次） */
     private fun migrateGate(): Float {
@@ -1262,6 +1263,79 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setVoiceTab(t: Int) { _state.value = _state.value.copy(voiceTab = t); prefs.edit().putInt("voice_tab", t).apply() }
+
+    // ------------------------------------------------ 按音色保存/恢复设置
+    private val vpFloat = listOf("ai_semis", "ai_gain", "pitch_semis", "pitch_gain", "ai_index", "ai_gate", "ai_rms", "ai_formant", "sfx_gain")
+    private val vpInt = listOf("ai_tier", "ai_feat_th", "ai_syn_th", "ai_vocoder2", "ai_mic", "live_mode", "voice_tab")
+    private val vpBool = listOf("ai_hubert_npu", "ai_pin", "ai_phase_lock", "ai_dn_in", "ai_dn_out", "monitor", "force_normal", "root_mode", "rec_compat", "scope_auto", "sfx_loop", "grid_layout")
+    private val vpStr = listOf("fx", "fx_preset", "fx_card", "fx_card_preset", "ai_vocoder")
+    private fun vpPrefs() = ctx.getSharedPreferences("voice_profiles", 0)
+    private fun vpKey(v: String) = "p_" + v.replace(Regex("[^\\p{L}\\p{N}]+"), "_")
+    fun voiceProfileSaved(v: String = _state.value.liveVoice): Boolean = v.isNotBlank() && vpPrefs().contains(vpKey(v))
+
+    /** 把当前参数快照写到这个音色上；切换音色前自动调用 */
+    fun saveVoiceProfile(v: String = _state.value.liveVoice, quiet: Boolean = false) {
+        if (v.isBlank()) return
+        val o = org.json.JSONObject()
+        vpFloat.forEach { o.put(it, prefs.getFloat(it, 0f).toDouble()) }
+        vpInt.forEach { o.put(it, prefs.getInt(it, 0)) }
+        vpBool.forEach { o.put(it, prefs.getBoolean(it, false)) }
+        vpStr.forEach { o.put(it, prefs.getString(it, "") ?: "") }
+        o.put("aec", ctx.getSharedPreferences("live", 0).getBoolean("aec", true))
+        vpPrefs().edit().putString(vpKey(v), o.toString()).apply()
+        L.i("按音色保存设置 → $v")
+        if (!quiet) toast(tr("已为 {0} 保存设置", ModelStore.voiceLabel(v)))
+    }
+
+    /** 选中音色时恢复它的参数；没存过就保留当前设置 */
+    fun restoreVoiceProfile(v: String = _state.value.liveVoice, quiet: Boolean = false): Boolean {
+        if (v.isBlank()) return false
+        val raw = vpPrefs().getString(vpKey(v), null)
+        if (raw == null) { if (!quiet) toast(tr("此音色尚未保存设置")); return false }
+        val o = runCatching { org.json.JSONObject(raw) }.getOrElse { return false }
+        val e = prefs.edit()
+        vpFloat.forEach { if (o.has(it)) e.putFloat(it, o.optDouble(it, 0.0).toFloat()) }
+        vpInt.forEach { if (o.has(it)) e.putInt(it, o.optInt(it, 0)) }
+        vpBool.forEach { if (o.has(it)) e.putBoolean(it, o.optBoolean(it, false)) }
+        vpStr.forEach { if (o.has(it)) e.putString(it, o.optString(it, "")) }
+        e.apply()
+        ctx.getSharedPreferences("live", 0).edit().putBoolean("aec", o.optBoolean("aec", true)).apply()
+        val inj = com.taocrypt.micmask.inject.MicInjector
+        inj.recCompat = prefs.getBoolean("rec_compat", false)
+        inj.loadScope(prefs)
+        inj.forceNormal = prefs.getBoolean("force_normal", false)
+        inj.rootMode = prefs.getBoolean("root_mode", false)
+        _state.value = _state.value.copy(
+            aiSemis = prefs.getFloat("ai_semis", 0f),
+            aiGain = prefs.getFloat("ai_gain", 0f),
+            pitchSemis = prefs.getFloat("pitch_semis", 0f),
+            pitchGain = prefs.getFloat("pitch_gain", 0f),
+            aiTier = prefs.getInt("ai_tier", 0),
+            aiGate = migrateGate(),
+            aiFeatTh = prefs.getInt("ai_feat_th", 3),
+            aiSynTh = prefs.getInt("ai_syn_th", 4),
+            liveMonitor = prefs.getBoolean("monitor", false),
+            liveMode = prefs.getInt("live_mode", 0).coerceIn(0, 2),
+            liveAec = ctx.getSharedPreferences("live", 0).getBoolean("aec", true),
+            voiceTab = prefs.getInt("voice_tab", 0),
+            fx = loadFx("fx"), fxPreset = prefs.getString("fx_preset", "原声") ?: "原声",
+            fxCard = loadFx("fx_card"), fxCardPreset = prefs.getString("fx_card_preset", "原声") ?: "原声",
+            sfxGain = prefs.getFloat("sfx_gain", 0.8f), sfxLoop = prefs.getBoolean("sfx_loop", false),
+            gridLayout = prefs.getBoolean("grid_layout", true),
+            forceNormal = inj.forceNormal, rootMode = inj.rootMode)
+        syncTune()
+        L.i("按音色恢复设置 ← $v")
+        if (!quiet) toast(tr("按音色恢复设置"))
+        return true
+    }
+
+    /** 音色参数变了以后，运行中立刻推给引擎 */
+    fun pushVoiceProfile() {
+        val st = _state.value
+        if (!st.liveOn) return
+        if (st.liveMode == 0) { setAiSemis(st.aiSemis); commitAiTune() }
+        else if (st.liveMode == 1) setLiveSemis(st.pitchSemis)
+    }
 
     // ------------------------------------------------ 语音包
     private var sfxJob: kotlinx.coroutines.Job? = null
@@ -1860,8 +1934,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val inj = com.taocrypt.micmask.inject.MicInjector
         val hot = inj.liveOn && _state.value.liveAi
         val old = _state.value.liveVoice
+        if (old.isNotBlank()) saveVoiceProfile(old, quiet = true)
         val lp = ctx.getSharedPreferences("live", 0)
         lp.edit().putString("voice", v).apply()
+        restoreVoiceProfile(v, quiet = true)
+        pushVoiceProfile()
         L.i("UI 切换音色 → $v${if (hot) "（变声中热切换）" else ""}")
         BeaconHub.event("voice_switch", mapOf("hot" to hot, "builtin" to (v == ModelStore.DEFAULT_VOICE)))
         if (!hot) { refreshVoices(); return }
