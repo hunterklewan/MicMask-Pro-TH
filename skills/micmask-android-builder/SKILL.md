@@ -1,0 +1,116 @@
+---
+name: micmask-android-builder
+description: >-
+  Build, rebase, translate, and maintain the Thai MicMask Pro fork on Android/Termux.
+  Use whenever working on MicMask / MicMask-Pro-TH: rebasing onto Taocrypt/MicMask
+  latest main, merging i18n keys, adding per-voice settings, improving the floating
+  panel, importing RVC voices through MCP, building signed APKs on Kaggle,
+  publishing GitHub releases, or diagnosing AEC/voiceprint/whisper issues.
+---
+
+# MicMask Pro TH — Build & Maintenance Runbook
+
+## 1. Repos & devices
+
+- Upstream: `https://github.com/Taocrypt/MicMask.git` (`origin`, default `main`)
+- Thai fork: `https://github.com/hunterklewan/MicMask-Pro-TH.git`
+- Old Thai translation fork: `https://github.com/hunterklewan/MicMask-Thai.git`
+- Fork package: `com.taocrypt.micmask.profiles` (installs beside `com.taocrypt.micmask.test`)
+- Local source: `/data/data/com.termux/files/home/micmask-profiles`
+- Kaggle build scripts: `/data/data/com.termux/files/home/micmask-profiles-build/{build.sh,push.js}`
+- Kaggle kernel: `autoscreenlineman/micmask-pro-th-build`
+- Final APK: `/storage/emulated/0/Download/MicMask-Pro-TH.apk`
+- Kaggle token: `~/.kaggle/token` (use `KAGGLE_API_TOKEN=$(cat ...)`; never hardcode)
+- GitHub token: from `~/.local/share/opencode/log/opencode.log`; never commit
+
+## 2. Version lineage
+
+| Fork version | Upstream base | Notes |
+| --- | --- | --- |
+| `2.1.1-alpha.3-th-profiles` | `375ec28` | first fork, Thai + per-voice settings |
+| `2.1.1-alpha.5-th-profiles` | `eb22ee8` | alpha.4 + alpha.5 features |
+| `2.1.1-alpha.8-th-profiles` | `edaea53` | alpha.6/7/8 AEC + injection fixes |
+
+Always bump `versionCode` and `versionName` in `app/build.gradle.kts` before build.
+
+## 3. Rebase + i18n merge
+
+1. `git fetch origin main`
+2. `git branch backup-pro-<old> HEAD`
+3. `GIT_EDITOR=true git rebase origin/main`
+4. Conflicts are usually `app/build.gradle.kts` and `app/src/main/assets/i18n/en.json`.
+5. Resolve `build.gradle.kts`:
+   - keep `applicationId = "com.taocrypt.micmask.profiles"`
+   - set `versionCode` to upstream+1, `versionName = "<upstream>-th-profiles"`
+6. Rebuild translation tables from:
+   - upstream `git show HEAD:app/src/main/assets/i18n/en.json`
+   - previous fork `en.json` + `th.json`
+   - add all fork-only keys to `en.json`
+   - translate every upstream key missing from `th.json`
+   - verify equal key sets and identical `{0}`/`{1}` placeholders
+7. `git add ... && GIT_EDITOR=true git rebase --continue`
+8. Verify fork features survived:
+   - `saveVoiceProfile` in `MainViewModel.kt`
+   - `profileRow` in `LiveFloatService.kt`
+   - `thai by` in `I18n.kt`
+   - `−/+` nudge and `"ไทย"` dropdown in `V2App.kt`
+9. Push with `git push --force` (rebase rewrites history).
+
+## 4. Build signed APK on Kaggle
+
+```bash
+cd ~/micmask-profiles-build
+node push.js
+export KAGGLE_API_TOKEN=$(cat ~/.kaggle/token)
+kaggle kernels status autoscreenlineman/micmask-pro-th-build
+kaggle kernels logs autoscreenlineman/micmask-pro-th-build | grep -E 'BUILD SUCCESSFUL|BUILD_DONE|RETURNCODE'
+kaggle kernels output autoscreenlineman/micmask-pro-th-build -p /tmp/pro-out
+cp /tmp/pro-out/MicMask-Pro-TH.apk /storage/emulated/0/Download/MicMask-Pro-TH.apk
+sha256sum /storage/emulated/0/Download/MicMask-Pro-TH.apk
+```
+
+`build.sh` installs JDK 17, SDK platform 37, build-tools 37.0.0, NDK `28.2.13676358`, CMake 3.22.1, clones the fork, assembles debug, zipaligns, then signs with `micmask-test.keystore` (alias `micmask`, password `micmasktest`).
+
+## 5. Publish GitHub release
+
+Create release via GitHub API on `hunterklewan/MicMask-Pro-TH`, tag `v<version>-th-profiles`, upload asset named `MicMask-Pro-TH.apk` to `https://uploads.github.com/.../releases/<id>/assets?name=MicMask-Pro-TH.apk`.
+
+## 6. Importing voices through MCP (old test app)
+
+- MCP endpoint: `http://127.0.0.1:8765/mcp`, token in app settings.
+- App must be open once after boot (`vscreen launch com.taocrypt.micmask.test --keep`) or MCP reports “UI is not ready”.
+- ZIP files are NOT unpacked by `models.import` (it only accepts known `.onnx`/`.bin` names). Extract locally and import `.pth` then `.index`.
+- Reliable method: run `python3 -m http.server <port> --bind 127.0.0.1` in the extracted folder, then call `models.import_url` with the local URL.
+- Rename source `.pth` to the desired voice id (e.g. `AnniePants.pth`, `Prayuth.pth`).
+- Rename `.index.bin` files to `.index` — importer ignores `.index.bin`.
+- Faiss indexes must be `IwFl`/`IvFl`; `IxRF` (some HF indexes) is unsupported, so the voice works without retrieval.
+- Poll `models.list` until the voice appears and `has_index == true`.
+
+## 7. Per-voice settings design
+
+`MainViewModel.kt` snapshots prefs into `voice_profiles` SharedPreferences keyed by voice id:
+
+- floats: `ai_semis`, `ai_gain`, `pitch_semis`, `pitch_gain`, `ai_index`, `ai_gate`, `ai_rms`, `ai_formant`, `sfx_gain`
+- ints: `ai_tier`, `ai_feat_th`, `ai_syn_th`, `ai_mic`, `live_mode`, `voice_tab`
+- bools: `ai_hubert_npu`, `ai_pin`, `ai_phase_lock`, `ai_dn_in`, `ai_dn_out`, `monitor`, `force_normal`, `root_mode`, `rec_compat`, `scope_auto`, `sfx_loop`, `grid_layout`
+- strings: `fx`, `fx_preset`, `fx_card`, `fx_card_preset`, `ai_vocoder`
+- plus `live` pref `aec`
+
+`saveVoiceProfile(quiet)` runs before switching away; `restoreVoiceProfile(quiet)` runs after selecting a voice and at `initFx()`; `pushVoiceProfile()` pushes semis/tune to a running engine.
+
+## 8. Floating panel
+
+`LiveFloatService.kt`: `profileRow` with chips for voice settings, save, restore, and settings; row labels for mode/voice-preset/sound pack; bigger chip touch targets; gesture hint at bottom. No upstream controls removed.
+
+## 9. Troubleshooting faint whisper / AEC
+
+Check `micmask.settings` / `micmask.status` first.
+
+- Voice without index (e.g. Tsukuyomi, `IxRF` source index) sounds airy/breathy. Try semis 0 and formant 0, or use a voice with a valid index.
+- If whisper appears with speaker monitoring: enable 回声消除; alpha.7 made AEC3 actually converge (16 kHz + playback-position alignment), alpha.8 made fallback gentle (max 8 dB, no tail swallowing).
+- If it is background murmur: gate is already near max at -38 dB; try -40, move mic closer, enable input denoise.
+- If it is another speaker: enroll voiceprint ~10 s and use 声纹门限 / 声纹聚焦 (alpha.6+ smoothing/double threshold, duck 20 dB instead of muting).
+
+## 10. Planned in-app model browser
+
+Upstream already has `设置 → 模型仓库` with search (`repoQuery`) and one-tap `downloadRepoModel`. Add a `models.json` manifest to the fork listing the 15 voices + base models, set it as a default repo, and separate model/junk folders so a version update can migrate models easily.
