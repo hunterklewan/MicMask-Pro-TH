@@ -16,7 +16,7 @@ description: >-
 - Thai fork: `https://github.com/hunterklewan/MicMask-Pro-TH.git`
 - Old Thai translation fork: `https://github.com/hunterklewan/MicMask-Thai.git`
 - Fork package: `com.taocrypt.micmask.profiles` (installs beside `com.taocrypt.micmask.test`)
-- Target device spec (from user): **SM-X730 / Samsung / Android 16 (SDK 36) / arm64-v8a / 8 cores / 11 GB RAM / ~7.6 GB free internal storage**. Use this when judging model size/count and recommended tiers.
+- Fork spec (from `app/build.gradle.kts`): package `com.taocrypt.micmask.profiles`, namespace `com.taocrypt.micmask`, versionCode **160**, versionName **2.1.1-alpha.9-th-profiles**, minSdk **26**, targetSdk **34**, compileSdk **37**, NDK **28.2.13676358**, ABI **arm64-v8a only**, AGP **9.5.0**, Kotlin **2.4.21**, signed with test keystore alias `micmask`. No MCP bridge in this fork.
 - Local source: `/data/data/com.termux/files/home/micmask-profiles`
 - Kaggle build scripts: `/data/data/com.termux/files/home/micmask-profiles-build/{build.sh,push.js}`
 - Kaggle kernel: `autoscreenlineman/micmask-pro-th-build`
