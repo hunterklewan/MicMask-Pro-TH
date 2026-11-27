@@ -227,7 +227,7 @@
       "id": "Tsukuyomi",
       "name": "สึคุโยมิจัง",
       "author": "wok000/vcclient_model",
-      "desc": "RVC v1 48k 256d",
+      "desc": "RVC v1 48k 256d (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
       "license": "third-party",
       "gender": "anime",
       "files": [
@@ -236,12 +236,6 @@
           "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi_contentvec_256/tsukuyomi48k-100.pth",
           "sha256": "",
           "size": 55130351
-        },
-        {
-          "name": "Tsukuyomi.index",
-          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi_contentvec_256/tsukuyomi48k.0.index.bin",
-          "sha256": "",
-          "size": 317801566
         }
       ],
       "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
@@ -319,19 +313,13 @@
       "id": "Amitaro",
       "name": "あみたろ",
       "author": "wok000/vcclient_model",
-      "desc": "RVC 256d + index",
+      "desc": "RVC 256d + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
       "license": "third-party",
       "gender": "anime",
       "files": [
         {
           "name": "Amitaro.pth",
           "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_contentvec_256/amitaro48k-100.pth",
-          "sha256": "",
-          "size": 0
-        },
-        {
-          "name": "Amitaro.index",
-          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_contentvec_256/amitaro48k.0.index.bin",
           "sha256": "",
           "size": 0
         }
@@ -915,6 +903,108 @@
         }
       ],
       "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "IchigoDub400",
+      "name": "อิจิโกะ (พากย์อังกฤษ 400ep)",
+      "author": "adham121/ichigo-dub-400",
+      "desc": "RVC v2 + IVF-Flat index",
+      "license": "openrail",
+      "gender": "male",
+      "files": [
+        {
+          "name": "IchigoDub400.pth",
+          "url": "https://huggingface.co/adham121/ichigo-dub-400/resolve/main/ichigodub-400e.pth",
+          "sha256": "",
+          "size": 55224197
+        },
+        {
+          "name": "IchigoDub400.index",
+          "url": "https://huggingface.co/adham121/ichigo-dub-400/resolve/main/added_IVF410_Flat_nprobe_1_ichigodub_v2.index",
+          "sha256": "",
+          "size": 50613779
+        }
+      ]
+    },
+    {
+      "id": "Ichigo",
+      "name": "อิจิโกะ",
+      "author": "phant0m4r/ichigo",
+      "desc": "RVC Ichigo zip",
+      "license": "openrail",
+      "gender": "male",
+      "files": [
+        {
+          "name": "Ichigo.zip",
+          "url": "https://huggingface.co/phant0m4r/ichigo/resolve/main/Ichigo.zip",
+          "sha256": "",
+          "size": 124086582
+        }
+      ]
+    },
+    {
+      "id": "okiba_man_C",
+      "name": "หล่อเจ้าชู้ (man-C)",
+      "author": "ttttdiva/rvc_okiba",
+      "desc": "チャラそうなお兄さん · RVC v2 + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "creativeml-openrail-m",
+      "gender": "male",
+      "files": [
+        {
+          "name": "man_C.pth",
+          "url": "https://huggingface.co/ttttdiva/rvc_okiba/resolve/main/models/man_C/man_C.pth",
+          "sha256": "",
+          "size": 55232000
+        }
+      ]
+    },
+    {
+      "id": "okiba_man_E",
+      "name": "หล่อเท่ห์ (man-E)",
+      "author": "ttttdiva/rvc_okiba",
+      "desc": "キザっぽい男 · RVC v2 + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "creativeml-openrail-m",
+      "gender": "male",
+      "files": [
+        {
+          "name": "man_E.pth",
+          "url": "https://huggingface.co/ttttdiva/rvc_okiba/resolve/main/models/man_E/man_E.pth",
+          "sha256": "",
+          "size": 55232000
+        }
+      ]
+    },
+    {
+      "id": "okiba_man_F",
+      "name": "หล่ออ่อนโยน (man-F)",
+      "author": "ttttdiva/rvc_okiba",
+      "desc": "優しそうなお兄さん · RVC v2 + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "creativeml-openrail-m",
+      "gender": "male",
+      "files": [
+        {
+          "name": "man_F.pth",
+          "url": "https://huggingface.co/ttttdiva/rvc_okiba/resolve/main/models/man_F/man_F.pth",
+          "sha256": "",
+          "size": 55232000
+        }
+      ]
+    },
+    {
+      "id": "KeiichiMaebara",
+      "name": "เคอิจิ (Higurashi)",
+      "author": "Greenoguy/HigurashiRVCModels",
+      "desc": "RVC v2 48k 150 epochs",
+      "license": "openrail",
+      "gender": "male",
+      "files": [
+        {
+          "name": "KeiichiMaebara.zip",
+          "url": "https://huggingface.co/Greenoguy/HigurashiRVCModels/resolve/main/KeiichiMaebara.zip",
+          "sha256": "",
+          "size": 381351380
+        }
+      ]
     }
   ],
   "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"

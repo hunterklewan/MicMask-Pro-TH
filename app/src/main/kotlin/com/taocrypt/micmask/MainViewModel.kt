@@ -512,7 +512,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var compatErr: String? = null
     private var pthOk = 0
     private var idxOk = 0
-    fun importModelFiles(uris: List<Uri>) {
+    fun importModelFiles(uris: List<Uri>, cleanupRaw: Boolean = false) {
         if (uris.isEmpty() || _state.value.importing) return
         val known0 = (ModelStore.required + ModelStore.optional).toSet()
         val known = object : AbstractSet<String>() { override val size get() = known0.size; override fun iterator() = known0.iterator(); override fun contains(element: String) = element in known0 || ModelStore.VOICE_RE.matches(element) }
@@ -546,6 +546,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         n++
                         _state.value = _state.value.copy(importDone = n)
                     }
+                    val cacheFiles = ArrayList<File>()
                     val queue = uris.toMutableList()
                     var qi = 0
                     while (qi < queue.size) {
@@ -564,6 +565,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                                             en.lowercase().endsWith(".pth") || en.lowercase().endsWith(".index") -> {
                                                 val tmp = File(ctx.cacheDir, "repo_${System.currentTimeMillis()}_${qi}_$en")
                                                 tmp.outputStream().use { z.copyTo(it, 1 shl 20) }
+                                                cacheFiles += tmp
                                                 queue += android.net.Uri.fromFile(tmp)
                                             }
                                         }
@@ -613,6 +615,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             _state.value = _state.value.copy(importing = false, importName = "")
 
             refreshModels()
+            cacheFiles.forEach { runCatching { it.delete() } }
+            if (cleanupRaw) {
+                val inner = ModelStore.internalDir(ctx)
+                uris.forEach { u ->
+                    val f = u.path?.let(::File) ?: return@forEach
+                    if (f.exists() && (f.parentFile == inner || f.parentFile?.startsWith(ctx.cacheDir) == true)) runCatching { f.delete() }
+                }
+            }
             if (result.isSuccess && baseMissing()) { L.w("导入后仍缺基础模型（HuBERT/RMVPE），提示添加官方仓库"); _state.value = _state.value.copy(baseMissDialog = true) }
             _state.value = _state.value.copy(
                 toast = result.fold(
@@ -2015,7 +2025,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             if (r.isSuccess) {
                 val raw = m.files.filter { f -> listOf(".pth", ".index", ".zip").any { f.name.lowercase().endsWith(it) } }
                     .mapNotNull { f -> ModelStore.locate(ctx, f.name)?.let { android.net.Uri.fromFile(it) } }
-                if (raw.isNotEmpty()) importModelFiles(raw)
+                if (raw.isNotEmpty()) importModelFiles(raw, cleanupRaw = true)
             }
             if (r.isSuccess && m.name.isNotBlank()) ModelStore.voices(ctx).firstOrNull { it == m.id }?.let { ModelStore.setVoiceAlias(ctx, it, m.name) }
             refreshModels()
