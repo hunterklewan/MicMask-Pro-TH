@@ -14,7 +14,7 @@ android {
         applicationId = "com.taocrypt.micmask.profiles"
         minSdk = 26
         targetSdk = 34
-        versionCode = 161
+        versionCode = 162
         versionName = "2.1.1-alpha.9-th-profiles-r2"
         // Beacon 后台（公告 / 推荐位 / 匿名统计 / 反馈）：CI 从 Secrets 注入，源码与本地构建为空 → SDK 关闭
         fun env(k: String) = (System.getenv(k) ?: "").replace("\\", "").replace("\"", "")

@@ -524,8 +524,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val stem = name.substringBeforeLast('.')
             val cand = (stem.replace(dupSuffix, "") + if (ext.isEmpty()) "" else ".$ext").trim()
             return known0.firstOrNull { it.equals(cand, ignoreCase = true) || it.equals(name, ignoreCase = true) }
-                ?.also { if (it != name) L.i("导入：$name 按 $it 识别") } ?: name
+                    ?.also { if (it != name) L.i("导入：$name 按 $it 识别") } ?: name
         }
+        val cacheFiles = ArrayList<File>()
         viewModelScope.launch {
             _state.value = _state.value.copy(importing = true, importDone = 0,
                 importTotal = known.size, importName = tr("正在读取…"))
@@ -546,7 +547,6 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         n++
                         _state.value = _state.value.copy(importDone = n)
                     }
-                    val cacheFiles = ArrayList<File>()
                     val queue = uris.toMutableList()
                     var qi = 0
                     while (qi < queue.size) {
