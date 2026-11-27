@@ -115,7 +115,7 @@ Check `micmask.settings` / `micmask.status` first.
 ## 10. In-app model browser (implemented in alpha.9 fork)
 
 - `设置 → 模型仓库` has search (`repoQuery`) and one-tap `downloadRepoModel`.
-- `MainViewModel.DEFAULT_REPOS` seeds two repos on first install: official `https://cnb.build/taocrypt/MicMask` (base models + official voices) and `https://raw.githubusercontent.com/hunterklewan/MicMask-Pro-TH/main/models.json` (284 community voices: sxndypz 236 zips, ryzusaku 26 zips, wok000 8 pth+index, and the original 14 Thai/community voices).
+- `MainViewModel.DEFAULT_REPOS` seeds two repos on first install: official `https://cnb.build/taocrypt/MicMask` (base models + official voices) and `https://raw.githubusercontent.com/hunterklewan/MicMask-Pro-TH/main/models.json` (52 curated well-trained voices: original 14, 4 wok000 256d, 4 ryzusaku v2, and top 30 largest non-`_sing` sxndypz zips as a proxy for more training data).
 - `repoManifest` is merged, so base entries from the official repo are used when downloading a voice from the fork repo.
 - `ModelRepo.download` allows `.pth`/`.index`/`.zip` manifest entries; `downloadRepoModel` then calls `importModelFiles` on the downloaded raw files.
 - `importModelFiles` extracts `.pth`/`.index` entries from a downloaded ZIP into cache and queues them through the normal PthConvert/IndexConvert path, so a tap-to-download voice appears directly in 本地音色.
