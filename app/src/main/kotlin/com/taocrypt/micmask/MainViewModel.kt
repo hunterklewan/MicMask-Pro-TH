@@ -678,7 +678,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
             refreshModels()
             cacheFiles.forEach { runCatching { it.delete() } }
-            if (cleanupRaw && result.isSuccess) {
+            if (cleanupRaw && result.isSuccess && (pthOk > 0 || idxOk > 0 || compat > 0)) {
                 val inner = ModelStore.internalDir(ctx)
                 uris.forEach { u ->
                     val f = u.path?.let(::File) ?: return@forEach
