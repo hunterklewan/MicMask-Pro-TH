@@ -423,6 +423,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // 全量包：首次启动把 APK 里的模型解包到工作目录，用户装完即用。
         // 轻量包 assets 里没有 models/，这里会立刻返回。
         startAutoImport()
+        scanModelFolder()
         restoreLastRecording()
         autoRunIfRequested()
         loopTestIfRequested()
@@ -528,6 +529,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             L.i("导入排队：${uris.size} 个文件（当前导入未完成）")
             return
         }
+        L.i("开始导入 ${uris.size} 个文件：${uris.joinToString { it.lastPathSegment.orEmpty() }}")
         if (keepAlive) com.taocrypt.micmask.repo.DownloadService.startImport(ctx, alias ?: nameHint ?: tr("模型"))
         val known0 = (ModelStore.required + ModelStore.optional).toSet()
         val known = object : AbstractSet<String>() { override val size get() = known0.size; override fun iterator() = known0.iterator(); override fun contains(element: String) = element in known0 || ModelStore.VOICE_RE.matches(element) }
@@ -2080,8 +2082,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun downloadRepoModel(m: com.taocrypt.micmask.repo.ModelRepo.RModel) {
-        val man = repoManifest ?: return
-        if (_state.value.dlId != null || com.taocrypt.micmask.inject.MicInjector.liveOn) return
+        if (_state.value.dlId != null) return
+        if (com.taocrypt.micmask.inject.MicInjector.liveOn) {
+            _state.value = _state.value.copy(toast = tr("请先关闭变声，再下载模型")); return
+        }
+        val man = repoManifest ?: run {
+            refreshRepo(); _state.value = _state.value.copy(toast = tr("正在获取仓库清单，稍后再点一次")); return
+        }
         _state.value = _state.value.copy(dlId = m.id, dlProgress = 0f, dlName = "")
         com.taocrypt.micmask.repo.DownloadService.start(ctx, m.name.ifBlank { m.id })
         viewModelScope.launch {
@@ -2090,9 +2097,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             _state.value = _state.value.copy(dlId = null, dlName = "",
                 toast = r.fold({ tr("已下载：{0}", m.name) }, { L.e("模型下载失败", it); tr("下载失败：{0}", it.message) }))
+            L.i("仓库下载 ${m.id}：ok=${r.isSuccess} files=${m.files.joinToString { it.name }}")
             if (r.isSuccess) {
                 val raw = m.files.filter { f -> listOf(".pth", ".index", ".index.bin", ".zip").any { f.name.lowercase().endsWith(it) } }
                     .mapNotNull { f -> ModelStore.locate(ctx, f.name)?.let { android.net.Uri.fromFile(it) } }
+                L.i("仓库下载 ${m.id}：待导入 ${raw.size} 个 ${raw.joinToString { it.lastPathSegment.orEmpty() }}")
                 if (raw.isNotEmpty()) {
                     // 下载完不马上停前台服务：接着跑 PthConvert/IndexConvert，切后台也不会被杀
                     com.taocrypt.micmask.repo.DownloadService.startImport(ctx, m.name.ifBlank { m.id })
@@ -2104,6 +2113,38 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 com.taocrypt.micmask.repo.DownloadService.stop(ctx)
             }
             refreshModels()
+        }
+    }
+
+    /**
+     * 扫描模型目录：zip/.pth/.index 放进来（浏览器、文件管理器、上次下载没导入）就自动导入，
+     * 每个文件按「名字:大小:修改时间」记住，处理过的不再重复。
+     */
+    fun scanModelFolder(manual: Boolean = false) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val files = ModelStore.candidateDirs(ctx).flatMap { d ->
+                d.listFiles()?.filter { f ->
+                    f.isFile && f.length() > 1024 && !f.name.endsWith(".part", true) &&
+                        listOf(".zip", ".pth", ".index", ".index.bin").any { f.name.endsWith(it, true) }
+                } ?: emptyList()
+            }.distinctBy { it.absolutePath }
+            val seen = prefs.getStringSet("autoImportSeen", emptySet())!!.toMutableSet()
+            val todo = files.filter { "${it.name}:${it.length()}:${it.lastModified()}" !in seen }
+            L.i("扫描模型目录：${files.size} 个待检查，${todo.size} 个新文件${if (manual) "（手动）" else ""}")
+            if (todo.isEmpty()) {
+                if (manual) withContext(Dispatchers.Main) {
+                    _state.value = _state.value.copy(toast = if (files.isEmpty()) tr("模型目录里没有待导入的 zip/.pth/.index")
+                        else tr("模型目录里的包都已经处理过了；重新下载或改名后再试"))
+                }
+                return@launch
+            }
+            seen += todo.map { "${it.name}:${it.length()}:${it.lastModified()}" }
+            prefs.edit().putStringSet("autoImportSeen", seen).apply()
+            val uris = todo.map { Uri.fromFile(it) }
+            withContext(Dispatchers.Main) {
+                _state.value = _state.value.copy(toast = tr("发现 {0} 个模型包，正在自动导入…", uris.size))
+                importModelFiles(uris, cleanupRaw = true, keepAlive = true)
+            }
         }
     }
 

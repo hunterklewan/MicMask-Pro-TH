@@ -893,6 +893,7 @@ private fun LazyListScope.aiPage(vm: MainViewModel, st: UiState, open: (String) 
     item {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SmallTitle(tr("模型仓库"), Modifier.weight(1f))
+            TextButton(tr("扫描模型目录"), onClick = { vm.scanModelFolder(manual = true) }, modifier = Modifier.padding(end = 4.dp))
             IconButton(onClick = { vm.refreshRepo() }, enabled = !st.repoLoading, modifier = Modifier.padding(end = 12.dp)) {
                 Icon(MiuixIcons.Refresh, tr("刷新"))
             }

@@ -1245,5 +1245,10 @@
   "音色设置": "Voice settings",
   "模式": "Mode",
   "音色/预设": "Voice / Preset",
-  "单击展开 · 双击打开 · 长按关闭": "Tap to expand · Double-tap to open · Long-press to close"
+  "单击展开 · 双击打开 · 长按关闭": "Tap to expand · Double-tap to open · Long-press to close",
+  "扫描模型目录": "Scan model folder",
+  "模型目录里没有待导入的 zip/.pth/.index": "No zip/.pth/.index waiting in the model folder",
+  "模型目录里的包都已经处理过了；重新下载或改名后再试": "Everything in the model folder was already processed; re-download or rename and try again",
+  "发现 {0} 个模型包，正在自动导入…": "Found {0} model packages, importing automatically…",
+  "请先关闭变声，再下载模型": "Turn off live voice changing before downloading a model"
 }
