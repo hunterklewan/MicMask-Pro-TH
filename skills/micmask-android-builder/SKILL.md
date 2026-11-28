@@ -16,7 +16,8 @@ description: >-
 - Thai fork: `https://github.com/hunterklewan/MicMask-Pro-TH.git`
 - Old Thai translation fork: `https://github.com/hunterklewan/MicMask-Thai.git`
 - Fork package: `com.taocrypt.micmask.profiles` (installs beside `com.taocrypt.micmask.test`)
-- Fork spec (from `app/build.gradle.kts`): package `com.taocrypt.micmask.profiles`, namespace `com.taocrypt.micmask`, versionCode **160**, versionName **2.1.1-alpha.9-th-profiles**, minSdk **26**, targetSdk **34**, compileSdk **37**, NDK **28.2.13676358**, ABI **arm64-v8a only**, AGP **9.5.0**, Kotlin **2.4.21**, signed with test keystore alias `micmask`. No MCP bridge in this fork.
+- Fork spec (from `app/build.gradle.kts`): package `com.taocrypt.micmask.profiles`, namespace `com.taocrypt.micmask`, versionCode **163**, versionName **2.1.1-alpha.9-th-profiles-r3**, minSdk **26**, targetSdk **34**, compileSdk **37**, NDK **28.2.13676358**, ABI **arm64-v8a only**, AGP **9.5.0**, Kotlin **2.4.21**, signed with test keystore alias `micmask` (PKCS12, store/key password `micmasktest`). No MCP bridge in this fork.
+- Keystore recovery: if `~/micmask-kaggle/micmask-test.keystore` is lost, pull the last Kaggle kernel (`/api/v1/kernels/pull/autoscreenlineman/micmask-pro-th-build`), decode the `b64decode('…')` blob, and write it back; cert SHA-256 must stay `AD:8F:F0:BA:73:2C:D3:5F:F3:F1:42:3C:00:6B:71:44:E6:5C:D5:CF:99:36:DD:F6:F9:21:E6:98:6B:60:68:63` so updates install over the old app.
 - Local source: `/data/data/com.termux/files/home/micmask-profiles`
 - Kaggle build scripts: `/data/data/com.termux/files/home/micmask-profiles-build/{build.sh,push.js}`
 - Kaggle kernel: `autoscreenlineman/micmask-pro-th-build`
@@ -32,6 +33,8 @@ description: >-
 | `2.1.1-alpha.5-th-profiles` | `eb22ee8` | alpha.4 + alpha.5 features |
 | `2.1.1-alpha.8-th-profiles` | `edaea53` | alpha.6/7/8 AEC + injection fixes |
 | `2.1.1-alpha.9-th-profiles` | `d9f2a51` | call re-takeover, backlog warmup, temp validation, NPU hysteresis + in-app repo |
+| `2.1.1-alpha.9-th-profiles-r2` | `4c73c05` | auto-clean raw zip/pth/index, Ichigo + curated 52-voice catalog |
+| `2.1.1-alpha.9-th-profiles-r3` | `f0247dd` | queue repo imports (no silent drop), name voices after model id, FGS kept alive through PthConvert/IndexConvert, `.index.bin` support, multi-pth zip index pairing |
 
 Always bump `versionCode` and `versionName` in `app/build.gradle.kts` before build. Upstream `main` moved to alpha.10 (`965161b`) after alpha.9; pin to the released commit when the user asks for a specific version.
 
@@ -59,6 +62,8 @@ Always bump `versionCode` and `versionName` in `app/build.gradle.kts` before bui
 9. Push with `git push --force` (rebase rewrites history).
 
 ## 4. Build signed APK on Kaggle
+
+> GitHub Actions is **not usable** right now: every `Build` run fails in ~1 s with zero steps and the check-run annotation `The job was not started because your account is locked due to a billing issue.` Check it with `GET /repos/hunterklewan/MicMask-Pro-TH/check-runs/<job_id>/annotations`; fix GitHub billing before relying on `.github/workflows/build.yml`. Use the Kaggle kernel for release builds.
 
 ```bash
 cd ~/micmask-profiles-build
@@ -118,7 +123,9 @@ Check `micmask.settings` / `micmask.status` first.
 - `设置 → 模型仓库` has search (`repoQuery`) and one-tap `downloadRepoModel`.
 - `MainViewModel.DEFAULT_REPOS` seeds two repos on first install: official `https://cnb.build/taocrypt/MicMask` (base models + official voices) and `https://raw.githubusercontent.com/hunterklewan/MicMask-Pro-TH/main/models.json` (52 curated well-trained voices: original 14, 4 wok000 256d, 4 ryzusaku v2, and top 30 largest non-`_sing` sxndypz zips as a proxy for more training data).
 - `repoManifest` is merged, so base entries from the official repo are used when downloading a voice from the fork repo.
-- `ModelRepo.download` allows `.pth`/`.index`/`.zip` manifest entries; `downloadRepoModel` then calls `importModelFiles` on the downloaded raw files.
-- `importModelFiles` extracts `.pth`/`.index` entries from a downloaded ZIP into cache and queues them through the normal PthConvert/IndexConvert path, so a tap-to-download voice appears directly in 本地音色.
+- `ModelRepo.download` allows `.pth`/`.index`/`.index.bin`/`.zip` manifest entries; `downloadRepoModel` then calls `importModelFiles` on the downloaded raw files.
+- `importModelFiles(uris, cleanupRaw, nameHint, alias, keepAlive)` extracts `.pth`/`.index`/`.index.bin` from a downloaded ZIP, renames them to `<model-id>.pth` / `<model-id>.index` (multi-pth zips get `<id>_1`, `<id>_2`, and each index is paired to the pth whose name tokens match), then runs PthConvert/IndexConvert, so the voice appears as `AnniePants` (not `repo_<timestamp>_…`) with the Thai alias set.
+- If another import is already running, a new one is **queued** instead of silently dropped; the download foreground service is kept alive through conversion (`DownloadService.startImport`) so backgrounding the app no longer kills the import.
+- Raw zip/pth/index are deleted only after a successful import; if conversion throws, the raw files stay for a retry. `repoInstalled` also counts converted `<id>_stream_*.onnx`, so the catalog shows 已安装 after the zip is cleaned.
 - EakHRKModel source URL was never recorded; it still needs local import from the old phone copy.
 - In-place update keeps models/settings because package and signing key are unchanged; a clean install can restore everything from the in-app repo.
