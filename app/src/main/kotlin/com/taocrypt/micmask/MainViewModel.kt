@@ -512,8 +512,23 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var compatErr: String? = null
     private var pthOk = 0
     private var idxOk = 0
-    fun importModelFiles(uris: List<Uri>, cleanupRaw: Boolean = false) {
-        if (uris.isEmpty() || _state.value.importing) return
+
+    private data class PendingImport(
+        val uris: List<Uri>, val cleanupRaw: Boolean, val nameHint: String?, val alias: String?, val keepAlive: Boolean,
+    )
+    private val importQueue = java.util.ArrayDeque<PendingImport>()
+
+    fun importModelFiles(
+        uris: List<Uri>, cleanupRaw: Boolean = false,
+        nameHint: String? = null, alias: String? = null, keepAlive: Boolean = false,
+    ) {
+        if (uris.isEmpty()) return
+        if (_state.value.importing) {
+            importQueue.addLast(PendingImport(uris, cleanupRaw, nameHint, alias, keepAlive))
+            L.i("导入排队：${uris.size} 个文件（当前导入未完成）")
+            return
+        }
+        if (keepAlive) com.taocrypt.micmask.repo.DownloadService.startImport(ctx, alias ?: nameHint ?: tr("模型"))
         val known0 = (ModelStore.required + ModelStore.optional).toSet()
         val known = object : AbstractSet<String>() { override val size get() = known0.size; override fun iterator() = known0.iterator(); override fun contains(element: String) = element in known0 || ModelStore.VOICE_RE.matches(element) }
         // 浏览器/网盘重复下载会把文件改名成「hubert_dyn8 (1).onnx」「rmvpe_q8-1.onnx」等，按基础文件名认回来
@@ -548,12 +563,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         _state.value = _state.value.copy(importDone = n)
                     }
                     val queue = uris.toMutableList()
+                    val aliasByUri = HashMap<Uri, String>()
                     var qi = 0
                     while (qi < queue.size) {
                         val u = queue[qi++]
                         val disp = queryName(u) ?: u.lastPathSegment.orEmpty()
                         val base = canon(disp.substringAfterLast('/'))
                         if (base.lowercase().endsWith(".zip")) {
+                            val pthTmp = ArrayList<Pair<File, String>>()
+                            val idxTmp = ArrayList<Pair<File, String>>()
                             ctx.contentResolver.openInputStream(u)!!.use { raw ->
                                 java.util.zip.ZipInputStream(raw.buffered(1 shl 20)).use { z ->
                                     while (true) {
@@ -562,16 +580,55 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                                         when {
                                             e.isDirectory -> Unit
                                             en in known -> save(en, z)
-                                            en.lowercase().endsWith(".pth") || en.lowercase().endsWith(".index") -> {
+                                            en.lowercase().endsWith(".pth") -> {
                                                 val tmp = File(ctx.cacheDir, "repo_${System.currentTimeMillis()}_${qi}_$en")
                                                 tmp.outputStream().use { z.copyTo(it, 1 shl 20) }
                                                 cacheFiles += tmp
-                                                queue += android.net.Uri.fromFile(tmp)
+                                                pthTmp += tmp to en
+                                            }
+                                            en.lowercase().endsWith(".index") || en.lowercase().endsWith(".index.bin") -> {
+                                                val tmp = File(ctx.cacheDir, "repo_${System.currentTimeMillis()}_${qi}_$en")
+                                                tmp.outputStream().use { z.copyTo(it, 1 shl 20) }
+                                                cacheFiles += tmp
+                                                idxTmp += tmp to en
                                             }
                                         }
                                     }
                                 }
                             }
+                            // 用仓库里的音色 id 给解压文件起名：音色列表显示 AnniePants，而不是 repo_<时间戳>_…
+                            val hint = nameHint?.let { ModelStore.voiceId(it) }?.takeIf { it.isNotBlank() }
+                            val pthFinal = pthTmp.mapIndexed { i, pair ->
+                                val f = pair.first; val en = pair.second
+                                val nm = when {
+                                    hint == null -> en
+                                    pthTmp.size == 1 -> "$hint.pth"
+                                    else -> "${hint}_${i + 1}.pth"
+                                }
+                                if (nm == f.name) Triple(f, en, f) else {
+                                    val dst = File(f.parentFile, nm)
+                                    if (f.renameTo(dst)) { cacheFiles.remove(f); cacheFiles += dst; Triple(f, en, dst) } else Triple(f, en, f)
+                                }
+                            }
+                            val idxFinal = idxTmp.map { pair ->
+                                val f = pair.first; val en = pair.second
+                                val match = pthFinal.maxByOrNull { (_, stem, _) ->
+                                    stem.lowercase().split('_', '-', '.', ' ').filter { it.length >= 3 }
+                                        .filter { en.lowercase().contains(it) }.maxOfOrNull { it.length } ?: 0
+                                } ?: pthFinal.firstOrNull()
+                                val stem = match?.third?.name?.substringBeforeLast('.') ?: hint
+                                if (stem == null) f else {
+                                    val dst = File(f.parentFile, "$stem.index")
+                                    if (f.renameTo(dst)) { cacheFiles.remove(f); cacheFiles += dst; dst } else f
+                                }
+                            }
+                            if (alias != null && hint != null) {
+                                pthFinal.forEachIndexed { i, (_, _, f) ->
+                                    aliasByUri[Uri.fromFile(f)] = if (pthFinal.size == 1) alias else "$alias ${i + 1}"
+                                }
+                            }
+                            pthFinal.forEach { queue += Uri.fromFile(it.third) }
+                            idxFinal.forEach { queue += Uri.fromFile(it) }
                         } else if (base in known) {
                             ctx.contentResolver.openInputStream(u)!!.use { save(base, it) }
                         } else if (base.lowercase().endsWith(".onnx")) {
@@ -591,10 +648,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         } else if (base.lowercase().endsWith(".pth")) {
                             // 手机直接导入 RVC .pth：模板 + 权重配方 + 校准量化（PthConvert），生成标准档/省电档两个流式模型
                             pthTried++
+                            val aliasFor = aliasByUri[u] ?: alias?.takeIf { uris.size <= 2 }
                             val why = runCatching { PthConvert.run(ctx, u, base) { s -> _state.value = _state.value.copy(importName = "$base · $s") } }
-                                .fold({ n += 2; pthOk++; pthVids += it; _state.value = _state.value.copy(importDone = n); null }, { L.e("pth 导入 $base 失败", it); it.message ?: it.toString() })
+                                .fold({
+                                    n += 2; pthOk++; pthVids += it
+                                    aliasFor?.let { a -> ModelStore.setVoiceAlias(ctx, it, a) }
+                                    _state.value = _state.value.copy(importDone = n); null
+                                }, { L.e("pth 导入 $base 失败", it); it.message ?: it.toString() })
                             if (why != null) compatErr = "$base：$why"
-                        } else if (base.lowercase().endsWith(".index")) {
+                        } else if (base.lowercase().endsWith(".index") || base.lowercase().endsWith(".index.bin")) {
                             indexUris += u to base   // 等 .pth 都转完再配对音色
                         } else {
                             L.w("跳过不认识的文件：$base")
@@ -616,7 +678,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
             refreshModels()
             cacheFiles.forEach { runCatching { it.delete() } }
-            if (cleanupRaw) {
+            if (cleanupRaw && result.isSuccess) {
                 val inner = ModelStore.internalDir(ctx)
                 uris.forEach { u ->
                     val f = u.path?.let(::File) ?: return@forEach
@@ -637,6 +699,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     { L.e("模型导入失败", it); tr("模型导入失败：{0}", it.message) },
                 )
             )
+            val next = importQueue.pollFirst()
+            if (next != null) {
+                importModelFiles(next.uris, next.cleanupRaw, next.nameHint, next.alias, keepAlive = next.keepAlive || keepAlive)
+            } else if (keepAlive) {
+                com.taocrypt.micmask.repo.DownloadService.stop(ctx)
+            }
         }
     }
 
@@ -2017,17 +2085,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _state.value = _state.value.copy(dlId = m.id, dlProgress = 0f, dlName = "")
         com.taocrypt.micmask.repo.DownloadService.start(ctx, m.name.ifBlank { m.id })
         viewModelScope.launch {
-            val r = try { kotlinx.coroutines.withContext(Dispatchers.IO) {
+            val r = kotlinx.coroutines.withContext(Dispatchers.IO) {
                 runCatching { com.taocrypt.micmask.repo.ModelRepo.download(ctx, man, m) { p, n -> _state.value = _state.value.copy(dlProgress = p, dlName = n); com.taocrypt.micmask.repo.DownloadService.progress(ctx, p, n) } }
-            } } finally { com.taocrypt.micmask.repo.DownloadService.stop(ctx) }
+            }
             _state.value = _state.value.copy(dlId = null, dlName = "",
                 toast = r.fold({ tr("已下载：{0}", m.name) }, { L.e("模型下载失败", it); tr("下载失败：{0}", it.message) }))
             if (r.isSuccess) {
-                val raw = m.files.filter { f -> listOf(".pth", ".index", ".zip").any { f.name.lowercase().endsWith(it) } }
+                val raw = m.files.filter { f -> listOf(".pth", ".index", ".index.bin", ".zip").any { f.name.lowercase().endsWith(it) } }
                     .mapNotNull { f -> ModelStore.locate(ctx, f.name)?.let { android.net.Uri.fromFile(it) } }
-                if (raw.isNotEmpty()) importModelFiles(raw, cleanupRaw = true)
+                if (raw.isNotEmpty()) {
+                    // 下载完不马上停前台服务：接着跑 PthConvert/IndexConvert，切后台也不会被杀
+                    com.taocrypt.micmask.repo.DownloadService.startImport(ctx, m.name.ifBlank { m.id })
+                    importModelFiles(raw, cleanupRaw = true, nameHint = m.id, alias = m.name, keepAlive = true)
+                } else {
+                    com.taocrypt.micmask.repo.DownloadService.stop(ctx)
+                }
+            } else {
+                com.taocrypt.micmask.repo.DownloadService.stop(ctx)
             }
-            if (r.isSuccess && m.name.isNotBlank()) ModelStore.voices(ctx).firstOrNull { it == m.id }?.let { ModelStore.setVoiceAlias(ctx, it, m.name) }
             refreshModels()
         }
     }

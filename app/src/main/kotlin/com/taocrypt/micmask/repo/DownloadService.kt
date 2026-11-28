@@ -84,6 +84,21 @@ class DownloadService : Service() {
             }.onFailure { L.w("下载前台服务启动失败：${it.message}") }
         }
 
+        /** 下载完成接着导入：沿用同一个前台服务，避免切后台时 PthConvert/IndexConvert 被系统杀掉 */
+        fun startImport(ctx: Context, what: String) {
+            if (running) { retitle(ctx, tr("正在导入 {0}", what)); return }
+            title = tr("正在导入 {0}", what); pct = -1; sub = ""; running = true
+            runCatching {
+                val i = Intent(ctx, DownloadService::class.java)
+                if (Build.VERSION.SDK_INT >= 26) ctx.startForegroundService(i) else ctx.startService(i)
+            }.onFailure { L.w("导入前台服务启动失败：${it.message}") }
+        }
+
+        fun retitle(ctx: Context, text: String) {
+            title = text
+            if (running) runCatching { nm(ctx).notify(NID, note(ctx)) }
+        }
+
         /** 进度 0..1；最多每 0.5 s 刷新一次通知 */
         fun progress(ctx: Context, p: Float, name: String) {
             if (!running) return

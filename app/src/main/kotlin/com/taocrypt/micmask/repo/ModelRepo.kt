@@ -165,9 +165,12 @@ object ModelRepo {
         return Manifest(files(root.optJSONArray("base")), models, sounds, tts, files(root.optJSONArray("file")))
     }
 
-    /** 本地是否已装该音色（至少一个合成器文件在） */
-    fun installed(ctx: Context, m: RModel): Boolean =
-        m.files.any { ModelStore.locate(ctx, it.name) != null }
+    /** 本地是否已装该音色（至少一个合成器文件在，或已经转换出 <id>_stream_*.onnx） */
+    fun installed(ctx: Context, m: RModel): Boolean {
+        if (m.files.any { ModelStore.locate(ctx, it.name) != null }) return true
+        val id = ModelStore.voiceId(m.id)
+        return ModelStore.voices(ctx).any { it == id || it.startsWith("${id}_") }
+    }
 
     /**
      * 下载一个音色（连同缺失的基础文件）。[progress] 回调 0..1。
@@ -183,7 +186,7 @@ object ModelRepo {
         for (f in need) {
             val okName = f.name == f.name.substringAfterLast('/') &&
                 (f.name in ModelStore.required || f.name in ModelStore.optional || ModelStore.VOICE_RE.matches(f.name) ||
-                    listOf(".pth", ".index", ".zip").any { f.name.lowercase().endsWith(it) })
+                    listOf(".pth", ".index", ".index.bin", ".zip").any { f.name.lowercase().endsWith(it) })
             require(okName) { tr("清单里的文件名不合法：{0}", f.name) }
         }
         val total = need.sumOf { it.size }.coerceAtLeast(1L)
