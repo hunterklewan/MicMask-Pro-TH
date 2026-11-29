@@ -1474,5 +1474,11 @@
   "这是别人对你说的话，理解后用简短的口语回答": "This is what someone said to you; understand it and answer in short spoken words",
   "音乐（YouTube）": "Music (YouTube)",
   "麦克风打不开": "Cannot open the microphone",
-  "麦克风通道没开（先开变声或普通模式）": "The mic channel is not open (start voice changing or normal mode first)"
+  "麦克风通道没开（先开变声或普通模式）": "The mic channel is not open (start voice changing or normal mode first)",
+  "音乐音量": "Music volume",
+  "最近播放": "Recently played",
+  "清空历史": "Clear history",
+  "还没有记录 · 播过的歌会出现在这里": "Nothing yet · played songs show up here",
+  "已从记录中删除": "Removed from history",
+  "说明: 3.5-flash-lite ถูกสุด · flash-tts แพงกว่า lite 1.5 เท่าแต่ไทยชัดกว่า": "Note: 3.5-flash-lite is cheapest · flash-tts costs 1.5x lite but its Thai is clearer"
 }

@@ -157,8 +157,8 @@ object GeminiAi {
         L.i("TTS ${ttsModel(ctx)} mime=$mime ${pcm.size * 1000L / rate}ms @${rate}Hz")
         if (rate == 48000) return pcm
         val f = FloatArray(pcm.size) { pcm[it] / 32768f }
-        val out = Resampler.convert(f, rate, 48000)
-        return ShortArray(out.size) { (out[it].coerceIn(-1f, 1f) * 32767f).toInt().toShort() }
+        val conv = Resampler.convert(f, rate, 48000)
+        return ShortArray(conv.size) { (conv[it].coerceIn(-1f, 1f) * 32767f).toInt().toShort() }
     }
 
     /** 设置页「ทดสอบ」：一次小对话 + 一次短 TTS，回一句人能看懂的结论 */

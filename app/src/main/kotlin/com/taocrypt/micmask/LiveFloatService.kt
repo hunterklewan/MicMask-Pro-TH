@@ -94,6 +94,7 @@ class LiveFloatService : Service() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         I18n.init(applicationContext)
+        runCatching { YtMusic.loadGain(applicationContext) }
         if (intent?.action == "hide") { Prefs.main(applicationContext).edit().putBoolean("lf_on", false).apply(); remove(); stopSelf(); return START_NOT_STICKY }
         // 不单独发通知：悬浮窗可见时进程本身算前台可感知；变声时由 LiveService 的常驻通知提供「开启悬浮窗」
         runCatching { getSystemService(NotificationManager::class.java).deleteNotificationChannel(CH) }
@@ -596,30 +597,97 @@ class LiveFloatService : Service() {
         d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
         d.window?.setBackgroundDrawable(round(0xF21C1C1E.toInt(), 12))
+        d.setOnShowListener {
+            val dm = resources.displayMetrics
+            val w = (dm.widthPixels * 0.94f).toInt().coerceAtMost(dp(390))
+            d.window?.setLayout(w, ViewGroup.LayoutParams.WRAP_CONTENT)
+        }
         return d
     }
 
+    /** ช่องกรอกมาตรฐาน: กว้างเต็ม dialog สูงพอแตะ (เดิมช่องคีย์เล็กจนพิมพ์ไม่ได้) */
+    private fun field(hintText: String, value: String = "", multiline: Boolean = false) = android.widget.EditText(this).apply {
+        hint = hintText
+        setText(value)
+        setTextColor(Color.WHITE); setHintTextColor(0xFF8A8A8A.toInt())
+        textSize = 14f
+        background = round(0x33FFFFFF, 8)
+        setPadding(dp(10), sdp(9), dp(10), sdp(9))
+        minHeight = dp(46)
+        if (multiline) { isSingleLine = false; minLines = 2; maxLines = 5 } else setSingleLine(true)
+        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+    }
+
+    private fun spinner(items: List<String>, selected: Int) = android.widget.Spinner(this).apply {
+        adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item, items)
+        setSelection(selected.coerceIn(0, (items.size - 1).coerceAtLeast(0)))
+        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+    }
+
     private fun showMusicDialog() {
+        val ctx = applicationContext
         val d = overlayDialog()
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(sdp(14), sdp(12), sdp(14), sdp(12)) }
-        val input = android.widget.EditText(this).apply {
-            hint = tr("搜索 YouTube 上的歌或视频")
-            setTextColor(Color.WHITE); setHintTextColor(0xFF888888.toInt()); textSize = 14f
-            setSingleLine(true)
-        }
-        val lohi = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val input = field(tr("搜索 YouTube 上的歌或视频"))
         val msg = TextView(this).apply { setTextColor(0xFFAAAAAA.toInt()); textSize = 11f; text = tr("输入关键词后点搜索") }
         val listBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val scroll = android.widget.ScrollView(this).apply { addView(listBox) }
-        lohi.addView(input, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+
+        // เสียงเพลง (มีผลทันทีกับที่กำลังเล่น เพราะส่ง gain ไปกับทุกก้อน PCM)
+        val volRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        val volLabel = TextView(this).apply { text = tr("音乐音量") + " %d%%".format((YtMusic.gain * 100).toInt()); setTextColor(0xFFBBBBBB.toInt()); textSize = 11.5f * ps }
+        val vol = android.widget.SeekBar(this).apply {
+            max = 130; progress = ((YtMusic.gain * 100).toInt() - 20).coerceIn(0, 130)
+            setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+                override fun onProgressChanged(sb: android.widget.SeekBar?, p: Int, fromUser: Boolean) {
+                    val g = (p + 20) / 100f
+                    YtMusic.setGain(ctx, g)
+                    volLabel.text = tr("音乐音量") + " %d%%".format((g * 100).toInt())
+                }
+                override fun onStartTrackingTouch(sb: android.widget.SeekBar?) {}
+                override fun onStopTrackingTouch(sb: android.widget.SeekBar?) {}
+            })
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+        }
+        volRow.addView(volLabel); volRow.addView(vol)
+
+        // ประวัติที่เคยเล่น (แตะ = เล่นอีกครั้ง, กดค้าง = ลบ)
+        val histBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        fun fillHistory() {
+            histBox.removeAllViews()
+            val hist = YtMusic.recent(ctx)
+            val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+            head.addView(TextView(this).apply { text = tr("最近播放"); setTextColor(0xFFBBBBBB.toInt()); textSize = 11.5f * ps })
+            if (hist.isNotEmpty()) head.addView(chip(tr("清空历史"), 0x22FFFFFF) { YtMusic.clearRecent(ctx); fillHistory() })
+            histBox.addView(head)
+            if (hist.isEmpty()) {
+                histBox.addView(TextView(this).apply { text = tr("还没有记录 · 播过的歌会出现在这里"); setTextColor(0xFF777777.toInt()); textSize = 11f * ps })
+            } else {
+                hist.forEach { it2 ->
+                    val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                    row.addView(chip("${it2.title.take(32)}  ${YtMusic.fmt(it2.seconds)}", 0x33FFFFFF,
+                        onLong = { YtMusic.removeRecent(ctx, it2.url); fillHistory(); toast(tr("已从记录中删除")) }) {
+                        YtMusic.play(ctx, it2); refresh(true); d.dismiss()
+                    })
+                    histBox.addView(row)
+                }
+            }
+        }
+
+        val lohi = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        lohi.addView(input, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = sdp(6) })
         lohi.addView(chip(tr("搜索"), ACCENT) { searchAndFill(input.text.toString(), listBox, msg) })
         box.addView(lohi)
+        box.addView(space(8)); box.addView(volRow)
         box.addView(space(6)); box.addView(msg)
-        box.addView(scroll, LinearLayout.LayoutParams(sdp(260), sdp(210)))
+        box.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, sdp(190)))
+        box.addView(space(8)); box.addView(histBox)
         val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         btns.addView(chip(tr("关闭"), 0x33FFFFFF) { d.dismiss() })
-        box.addView(space(6)); box.addView(btns)
-        d.setContentView(box)
+        btns.addView(chip("■ " + tr("停止音乐"), 0xFFE5484D.toInt()) { YtMusic.stop(); refresh(true) })
+        box.addView(space(8)); box.addView(btns)
+        fillHistory()
+        d.setContentView(android.widget.ScrollView(this).apply { addView(box) })
         d.show()
     }
 
@@ -658,58 +726,46 @@ class LiveFloatService : Service() {
         val ctx = applicationContext
         val d = overlayDialog()
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(sdp(14), sdp(12), sdp(14), sdp(12)) }
-        val key = android.widget.EditText(this).apply {
-            hint = tr("Gemini API Key"); setText(GeminiAi.apiKey(ctx)); setSingleLine(true)
-            setTextColor(Color.WHITE); setHintTextColor(0xFF888888.toInt()); textSize = 13f
-        }
-        val persona = android.widget.EditText(this).apply {
-            hint = tr("说话风格 / 人设"); setText(GeminiAi.persona(ctx)); setSingleLine(false); minLines = 2
-            setTextColor(Color.WHITE); setHintTextColor(0xFF888888.toInt()); textSize = 13f
-        }
-        val chatSpin = android.widget.Spinner(this).apply {
-            adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item,
-                GeminiAi.CHAT_MODELS.map { it.first }).also { }
-            setSelection(GeminiAi.CHAT_MODELS.indexOfFirst { it.first == GeminiAi.chatModel(ctx) }.coerceAtLeast(0))
-        }
-        val ttsSpin = android.widget.Spinner(this).apply {
-            adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item,
-                GeminiAi.TTS_MODELS.map { it.first })
-            setSelection(GeminiAi.TTS_MODELS.indexOfFirst { it.first == GeminiAi.ttsModel(ctx) }.coerceAtLeast(0))
-        }
-        val voiceSpin = android.widget.Spinner(this).apply {
-            adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item,
-                GeminiAi.VOICES.map { "${it.first} · ${it.second}" })
-            setSelection(GeminiAi.VOICES.indexOfFirst { it.first == GeminiAi.voice(ctx) }.coerceAtLeast(0))
+        val key = field(tr("Gemini API Key"), GeminiAi.apiKey(ctx))
+        val persona = field(tr("说话风格 / 人设"), GeminiAi.persona(ctx), multiline = true)
+        val chatSpin = spinner(GeminiAi.CHAT_MODELS.map { it.first },
+            GeminiAi.CHAT_MODELS.indexOfFirst { it.first == GeminiAi.chatModel(ctx) })
+        val ttsSpin = spinner(GeminiAi.TTS_MODELS.map { it.first },
+            GeminiAi.TTS_MODELS.indexOfFirst { it.first == GeminiAi.ttsModel(ctx) })
+        val voiceSpin = spinner(GeminiAi.VOICES.map { "${it.first} · ${it.second}" },
+            GeminiAi.VOICES.indexOfFirst { it.first == GeminiAi.voice(ctx) })
+        val modelInfo = TextView(this).apply {
+            setTextColor(0xFF8A8A8A.toInt()); textSize = 10.5f * ps; setPadding(sdp(2), sdp(2), 0, 0)
+            text = tr("说明: 3.5-flash-lite ถูกสุด · flash-tts แพงกว่า lite 1.5 เท่าแต่ไทยชัดกว่า")
         }
         val msg = TextView(this).apply {
             setTextColor(0xFFAAAAAA.toInt()); textSize = 11f
             text = tr("一个密钥搞定：听（声音→文字）+ 想 + 说（TTS）· 一句话约 0.03 元")
         }
+        fun chosen() = Triple(GeminiAi.CHAT_MODELS[chatSpin.selectedItemPosition].first,
+            GeminiAi.TTS_MODELS[ttsSpin.selectedItemPosition].first,
+            GeminiAi.VOICES[voiceSpin.selectedItemPosition].first)
         box.addView(label(tr("Gemini API Key"))); box.addView(key)
-        box.addView(space(6)); box.addView(label(tr("对话模型"))); box.addView(chatSpin)
-        box.addView(space(6)); box.addView(label(tr("TTS 模型"))); box.addView(ttsSpin)
-        box.addView(space(6)); box.addView(label(tr("音色"))); box.addView(voiceSpin)
-        box.addView(space(6)); box.addView(label(tr("说话风格 / 人设"))); box.addView(persona)
+        box.addView(space(8)); box.addView(label(tr("对话模型"))); box.addView(chatSpin)
+        box.addView(space(8)); box.addView(label(tr("TTS 模型"))); box.addView(ttsSpin)
+        box.addView(space(8)); box.addView(label(tr("音色"))); box.addView(voiceSpin)
+        box.addView(modelInfo)
+        box.addView(space(8)); box.addView(label(tr("说话风格 / 人设"))); box.addView(persona)
         box.addView(space(8)); box.addView(msg)
         val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         btns.addView(chip(tr("测试"), 0x554682FF) {
-            val c = GeminiAi.CHAT_MODELS[chatSpin.selectedItemPosition].first
-            val t = GeminiAi.TTS_MODELS[ttsSpin.selectedItemPosition].first
-            val v = GeminiAi.VOICES[voiceSpin.selectedItemPosition].first
+            val (c, t, v) = chosen()
             GeminiAi.save(ctx, key.text.toString(), c, t, v, persona.text.toString())
             msg.text = tr("正在测试…")
             Thread({ val r = runCatching { GeminiAi.test(ctx) }; h.post { msg.text = r.getOrElse { tr("测试未通过：{0}", it.message ?: "") } } }, "AiTest").start()
         })
         btns.addView(chip(tr("保存"), ACCENT) {
-            GeminiAi.save(ctx, key.text.toString(),
-                GeminiAi.CHAT_MODELS[chatSpin.selectedItemPosition].first,
-                GeminiAi.TTS_MODELS[ttsSpin.selectedItemPosition].first,
-                GeminiAi.VOICES[voiceSpin.selectedItemPosition].first,
-                persona.text.toString())
-            toast(tr("已保存")); h.postDelayed({ refresh(true) }, 150)
+            val (c, t, v) = chosen()
+            GeminiAi.save(ctx, key.text.toString(), c, t, v, persona.text.toString())
+            toast(tr("已保存")); h.postDelayed({ refresh(true) }, 150); d.dismiss()
         })
         btns.addView(chip(tr("关闭"), 0x33FFFFFF) { d.dismiss() })
-        box.addView(space(6)); box.addView(btns)
+        box.addView(space(8)); box.addView(btns)
         d.setContentView(android.widget.ScrollView(this).apply { addView(box) })
         d.show()
     }

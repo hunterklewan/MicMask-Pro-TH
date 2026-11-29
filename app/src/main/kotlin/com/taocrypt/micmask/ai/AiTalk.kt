@@ -48,7 +48,12 @@ object AiTalk {
         val app = ctx.applicationContext
         if (GeminiAi.apiKey(app).isEmpty()) { status = tr("还没填 Gemini API Key"); return }
         stop = false; running = true; status = tr("正在听…")
-        th = Thread({ runCatching { loop(app) }.onFailure { L.e("AI คุย หยุด", it); status = tr("已停止：{0}", it.message ?: "") } ) }, "AiTalk").also { it.start() }
+        th = Thread({
+            runCatching { loop(app) }.onFailure { e ->
+                L.e("AI 对话 停止: ${e.message}")
+                status = tr("已停止：{0}", e.message ?: "")
+            }
+        }, "AiTalk").also { it.start() }
         L.i("AI 对话 เริ่ม: ${GeminiAi.chatModel(app)} + ${GeminiAi.ttsModel(app)} / ${GeminiAi.voice(app)}")
     }
 
@@ -127,12 +132,12 @@ object AiTalk {
     private fun speakBack(ctx: Context, frames: List<ShortArray>) {
         val pcm = concat(frames)
         val reply = runCatching { GeminiAi.reply(ctx, pcm) }
-            .onFailure { status = tr("AI 出错：{0}", it.message ?: ""); L.w("AI 对话 ล้มเหลว", it) }
+            .onFailure { status = tr("AI 出错：{0}", it.message ?: ""); L.w("AI 对话 失败: ${it.message}") }
             .getOrNull() ?: return
         lastReply = reply
         status = tr("正在说：{0}", reply.take(28))
         val speech = runCatching { GeminiAi.tts48k(ctx, reply) }
-            .onFailure { status = tr("TTS 出错：{0}", it.message ?: ""); L.w("AI TTS ล้มเหลว", it) }
+            .onFailure { status = tr("TTS 出错：{0}", it.message ?: ""); L.w("AI TTS 失败: ${it.message}") }
             .getOrNull() ?: return
         if (speech.isEmpty()) return
         if (MicInjector.liveOn) playInjected(speech) else playSpeaker(speech)

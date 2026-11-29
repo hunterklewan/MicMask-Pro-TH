@@ -48,6 +48,49 @@ object YtMusic {
     @Volatile var loop = false
     private var worker: Thread? = null
 
+    /** ระดับเสียงเพลง (0.2–1.5) — จำใน prefs "yt_gain" */
+    @Volatile var gain: Float = 1f
+        private set
+    private const val PREF_GAIN = "yt_gain"
+    private const val PREF_HIST = "yt_hist"
+
+    fun loadGain(ctx: Context) { gain = com.taocrypt.micmask.Prefs.main(ctx).getFloat(PREF_GAIN, 1f).coerceIn(0.2f, 1.5f) }
+
+    fun setGain(ctx: Context, g: Float) {
+        gain = g.coerceIn(0.2f, 1.5f)
+        com.taocrypt.micmask.Prefs.main(ctx).edit().putFloat(PREF_GAIN, gain).apply()
+    }
+
+    // ---------------------------------------------------------------- ประวัติที่เคยเล่น
+    fun recent(ctx: Context): List<Item> = runCatching {
+        val raw = com.taocrypt.micmask.Prefs.main(ctx).getString(PREF_HIST, "") ?: ""
+        if (raw.isBlank()) emptyList() else {
+            val arr = org.json.JSONArray(raw)
+            val out = ArrayList<Item>()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val u = o.optString("u")
+                if (u.isNotBlank()) out.add(Item(o.optString("t"), o.optInt("s"), u, ""))
+            }
+            out
+        }
+    }.getOrDefault(emptyList())
+
+    private fun saveRecent(ctx: Context, list: List<Item>) {
+        val arr = org.json.JSONArray()
+        for (it in list.take(20)) arr.put(org.json.JSONObject().put("t", it.title).put("s", it.seconds).put("u", it.url))
+        com.taocrypt.micmask.Prefs.main(ctx).edit().putString(PREF_HIST, arr.toString()).apply()
+    }
+
+    fun remember(ctx: Context, item: Item) {
+        val rest = recent(ctx).filter { it.url != item.url }
+        saveRecent(ctx, listOf(item) + rest)
+    }
+
+    fun removeRecent(ctx: Context, url: String) { saveRecent(ctx, recent(ctx).filter { it.url != url }) }
+
+    fun clearRecent(ctx: Context) { saveRecent(ctx, emptyList()) }
+
     private const val SR_OUT = 48000
 
     // ------------------------------------------------------------------ extractor init
@@ -94,15 +137,17 @@ object YtMusic {
         ensureInit()
         busy = tr("正在搜索…")
         try {
-            val svc = ServiceList.YouTube.service
+            val svc = ServiceList.YouTube
             val ex = svc.getSearchExtractor(query)
             ex.fetchPage()
             val out = ArrayList<Item>()
-            for (it in ex.initialPage.items) {
-                if (it is StreamInfoItem) {
-                    val dur = it.duration
-                    out.add(Item(it.name ?: "", if (dur > 0) dur.toInt() else 0, it.url ?: "", it.uploaderName ?: ""))
-                    if (out.size >= limit) break
+            val items: List<org.schabi.newpipe.extractor.InfoItem> = ex.initialPage.items.toList()
+            var i = 0
+            while (i < items.size && out.size < limit) {
+                val info = items[i]; i++
+                if (info is StreamInfoItem) {
+                    val dur = info.duration
+                    out.add(Item(info.name ?: "", if (dur > 0) dur.toInt() else 0, info.url ?: "", info.uploaderName ?: ""))
                 }
             }
             L.i("YouTube ค้นหา '$query' → ${out.size} รายการ")
@@ -113,7 +158,7 @@ object YtMusic {
     /** หาลิงก์เสียงที่ดีที่สุด (เอา m4a/aac ก่อน เพื่อถอดเสียงเสถียร) */
     private fun resolveAudioUrl(pageUrl: String): Pair<String, String> {
         ensureInit()
-        val svc = ServiceList.YouTube.service
+        val svc = ServiceList.YouTube
         val info = StreamInfo.getInfo(svc, pageUrl)
         val streams = info.audioStreams
         val progressive = streams.filter { it.deliveryMethod == DeliveryMethod.PROGRESSIVE_HTTP && !it.content.isNullOrBlank() }
@@ -143,6 +188,8 @@ object YtMusic {
         stopReq = false
         playing = item.title
         val app = ctx.applicationContext
+        loadGain(app)
+        runCatching { remember(app, item) }
         worker = Thread({
             runCatching { playBlocking(app, item) }
                 .onFailure { L.e("YouTube เล่นไม่สำเร็จ", it); busy = tr("出错：{0}", it.message ?: ""); playing = "" }
@@ -257,7 +304,7 @@ object YtMusic {
         while (p < s.size && !stopReq) {
             val take = minOf(4800, s.size - p)          // 100 ms
             val part = ShortArray(take) { s[p + it] }
-            val q = MicInjector.pushExtra(part)
+            val q = MicInjector.pushExtra(part, gain)
             if (q < 0) throw IllegalStateException(tr("麦克风通道没开（先开变声或普通模式）"))
             p += take
             var guard = 0
