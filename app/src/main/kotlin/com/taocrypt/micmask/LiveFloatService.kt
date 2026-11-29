@@ -28,9 +28,12 @@ import android.view.WindowManager
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.taocrypt.micmask.ai.AiTalk
+import com.taocrypt.micmask.ai.GeminiAi
 import com.taocrypt.micmask.inject.MicInjector
 import com.taocrypt.micmask.ui2.cardPresets
 import com.taocrypt.micmask.ui2.pitchPresets
+import com.taocrypt.micmask.yt.YtMusic
 import kotlin.math.abs
 
 /**
@@ -72,13 +75,19 @@ class LiveFloatService : Service() {
     private lateinit var stat: TextView
     private lateinit var modeRow: LinearLayout
     private lateinit var presetRow: LinearLayout
+    private lateinit var profileRow: LinearLayout
     /** 普通模式（无 Shizuku）录播按钮：按住录音，松手转换并外放，上滑取消 */
     private lateinit var recBtn: TextView
     private lateinit var playBtn: TextView
     private lateinit var recRow: LinearLayout
     private lateinit var sfxRow: LinearLayout
+    private lateinit var musicRow: LinearLayout
+    private lateinit var aiRow: LinearLayout
     private var lastSfxKey = ""
+    private var lastMusicKey = ""
+    private var lastAiKey = ""
     private var lastPresetKey = ""
+    private var lastProfileKey = ""
     private var lastStatT = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -141,6 +150,7 @@ class LiveFloatService : Service() {
         stat = TextView(this).apply { setTextColor(0xFFAAAAAA.toInt()); textSize = 10f * ps; typeface = Typeface.MONOSPACE; text = tr("读取中…") }
         modeRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         presetRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        profileRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         recBtn = recButton()
         playBtn = playButton()
         recRow = LinearLayout(this).apply {
@@ -149,6 +159,8 @@ class LiveFloatService : Service() {
             addView(playBtn, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = sdp(8); marginStart = sdp(6) })
         }
         sfxRow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        musicRow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        aiRow = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         // 底栏：左下性能信息（可换行，占满剩余宽度），右下缩放工具 A− / A+ / ⤡
         // 启动/停止按钮已去掉：点正在运行的模式按钮即停止；「打开 App」「关闭」改为双击 / 长按悬浮球
         val tools = LinearLayout(this).apply {
@@ -164,11 +176,18 @@ class LiveFloatService : Service() {
         val pw = panelW(); val ph = panelH()
         val body = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
+            addView(label(tr("模式")))
             addView(modeRow)
             addView(recRow)
-            addView(space(8)); addView(HorizontalScrollView(this@LiveFloatService).apply { isHorizontalScrollBarEnabled = false; addView(presetRow) })
-            addView(space(8)); addView(TextView(this@LiveFloatService).apply { text = tr("音效包"); setTextColor(0xFF999999.toInt()); textSize = 11f * ps })
+            addView(space(8)); addView(label(tr("音色/预设")))
+            addView(HorizontalScrollView(this@LiveFloatService).apply { isHorizontalScrollBarEnabled = false; addView(presetRow) })
+            addView(space(8)); addView(profileRow)
+            addView(space(8)); addView(label(tr("音效包")))
             addView(space(2)); addView(sfxRow)
+            addView(space(8)); addView(label(tr("音乐（YouTube）")))
+            addView(space(2)); addView(musicRow)
+            addView(space(8)); addView(label(tr("AI 对话")))
+            addView(space(2)); addView(aiRow)
         }
         bodyScroll = android.widget.ScrollView(this).apply { isVerticalScrollBarEnabled = false; isFillViewport = false; addView(body) }
         panel = LinearLayout(this).apply {
@@ -177,6 +196,7 @@ class LiveFloatService : Service() {
             layoutParams = LinearLayout.LayoutParams(pw, ph).apply { topMargin = dp(6) }
             addView(bodyScroll, scrollLp(ph))
             addView(space(8)); addView(bottomWrap)
+            addView(space(4)); addView(label(tr("单击展开 · 双击打开 · 长按关闭")))
         }
         root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = if (dockRight) Gravity.END else Gravity.START; addView(ball); addView(panel)
@@ -189,6 +209,10 @@ class LiveFloatService : Service() {
     }
 
     private fun space(h: Int) = View(this).apply { layoutParams = LinearLayout.LayoutParams(1, sdp(h)) }
+    private fun label(t: String) = TextView(this).apply {
+        text = t; setTextColor(0xFF999999.toInt()); textSize = 11f * ps
+        setPadding(0, sdp(3), 0, sdp(2))
+    }
 
     /** 正在拖「⤡」缩放：期间不重排底栏；松手后 relayBottom 重排一次 */
     private var resizing = false
@@ -280,8 +304,8 @@ class LiveFloatService : Service() {
     /** 一级按钮（模式/启动停止/耳返）小圆角 R1，二级按钮（预设/音效等）胶囊 R2 */
     private fun chip(text: String, bg: Int, r: Int = R2, onLong: (() -> Unit)? = null, onClick: () -> Unit) = TextView(this).apply {
         if (onLong != null) setOnLongClickListener { onLong(); h.postDelayed({ refresh(true) }, 150); true }
-        this.text = text; setTextColor(Color.WHITE); textSize = 13f * ps; gravity = Gravity.CENTER
-        background = round(bg, r); setPadding(sdp(12), sdp(6), sdp(12), sdp(6))
+        this.text = text; setTextColor(Color.WHITE); textSize = 13.5f * ps; gravity = Gravity.CENTER
+        background = round(bg, r); setPadding(sdp(14), sdp(8), sdp(14), sdp(8)); minimumHeight = sdp(34)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = sdp(6) }
         setOnClickListener { onClick(); h.postDelayed({ refresh(true) }, 150) }
     }
@@ -516,6 +540,182 @@ class LiveFloatService : Service() {
                 }
             }
         }
+        val pk = "${st?.liveVoice}|${st?.liveVoice?.let { vm?.voiceProfileSaved(it) }}"
+        if (force || pk != lastProfileKey) {
+            lastProfileKey = pk
+            profileRow.removeAllViews()
+            if (vm != null && st != null && st.liveVoice.isNotBlank()) {
+                val v = st.liveVoice
+                profileRow.addView(chip(tr("音色设置") + ": " + vm.voiceLabel(v), 0x33FFFFFF) { openApp() })
+                profileRow.addView(chip(tr("按音色保存设置"), 0x554682FF) { vm.saveVoiceProfile() })
+                if (vm.voiceProfileSaved(v)) profileRow.addView(chip(tr("按音色恢复设置"), 0x33FFFFFF) { vm.restoreVoiceProfile() })
+                profileRow.addView(chip(tr("设置"), 0x33FFFFFF) { openApp() })
+            }
+        }
+        // เพลง YouTube + AI คุย
+        val mk = "${YtMusic.playing}|${YtMusic.busy}|${YtMusic.loop}"
+        if (force || mk != lastMusicKey) {
+            lastMusicKey = mk
+            musicRow.removeAllViews()
+            val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            line.addView(chip("🔎 " + tr("搜索并播放"), 0x554682FF) { showMusicDialog() })
+            if (YtMusic.playing.isNotEmpty()) line.addView(chip("■ " + tr("停止音乐"), 0xFFE5484D.toInt()) { YtMusic.stop() })
+            line.addView(chip(if (YtMusic.loop) "🔁" else "➡", if (YtMusic.loop) ACCENT else 0x33FFFFFF) { YtMusic.loop = !YtMusic.loop; refresh(true) })
+            musicRow.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(line) })
+            val now = if (YtMusic.playing.isNotEmpty()) "▶ ${YtMusic.playing.take(30)}" else YtMusic.busy
+            if (now.isNotEmpty()) musicRow.addView(TextView(this).apply {
+                text = now; setTextColor(if (YtMusic.playing.isNotEmpty()) 0xFF7AB8FF.toInt() else 0xFFAAAAAA.toInt())
+                textSize = 11f * ps; setPadding(sdp(2), sdp(4), 0, 0); isSingleLine = true; ellipsize = android.text.TextUtils.TruncateAt.END
+            })
+        }
+        val ak = "${AiTalk.running}|${AiTalk.status}|${AiTalk.lastReply.take(24)}"
+        if (force || ak != lastAiKey) {
+            lastAiKey = ak
+            aiRow.removeAllViews()
+            val line = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            line.addView(chip((if (AiTalk.running) "■ " else "🤖 ") + tr("AI 对话"), if (AiTalk.running) ACCENT else 0x33FFFFFF,
+                onLong = { showAiDialog() }) { toggleAiTalk() })
+            line.addView(chip("⚙", 0x33FFFFFF) { showAiDialog() })
+            aiRow.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(line) })
+            val line2 = when {
+                AiTalk.status.isNotEmpty() -> AiTalk.status
+                AiTalk.running -> tr("正在听…")
+                GeminiAi.apiKey(applicationContext).isEmpty() -> tr("请先在 ⚙ 里填 Gemini API Key")
+                else -> tr("AI 未开启，点 🤖 开始")
+            }
+            aiRow.addView(TextView(this).apply {
+                text = line2; setTextColor(0xFFAAAAAA.toInt()); textSize = 11f * ps; setPadding(sdp(2), sdp(4), 0, 0)
+                isSingleLine = true; ellipsize = android.text.TextUtils.TruncateAt.END
+            })
+        }
+    }
+
+    // ---------------------------------------------------------------- หน้าต่างเพลง YouTube
+    private fun overlayDialog(): android.app.Dialog {
+        val d = android.app.Dialog(this)
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        d.window?.setType(WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY)
+        d.window?.setBackgroundDrawable(round(0xF21C1C1E.toInt(), 12))
+        return d
+    }
+
+    private fun showMusicDialog() {
+        val d = overlayDialog()
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(sdp(14), sdp(12), sdp(14), sdp(12)) }
+        val input = android.widget.EditText(this).apply {
+            hint = tr("搜索 YouTube 上的歌或视频")
+            setTextColor(Color.WHITE); setHintTextColor(0xFF888888.toInt()); textSize = 14f
+            setSingleLine(true)
+        }
+        val lohi = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        val msg = TextView(this).apply { setTextColor(0xFFAAAAAA.toInt()); textSize = 11f; text = tr("输入关键词后点搜索") }
+        val listBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val scroll = android.widget.ScrollView(this).apply { addView(listBox) }
+        lohi.addView(input, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        lohi.addView(chip(tr("搜索"), ACCENT) { searchAndFill(input.text.toString(), listBox, msg) })
+        box.addView(lohi)
+        box.addView(space(6)); box.addView(msg)
+        box.addView(scroll, LinearLayout.LayoutParams(sdp(260), sdp(210)))
+        val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        btns.addView(chip(tr("关闭"), 0x33FFFFFF) { d.dismiss() })
+        box.addView(space(6)); box.addView(btns)
+        d.setContentView(box)
+        d.show()
+    }
+
+    private fun searchAndFill(q: String, listBox: LinearLayout, msg: TextView) {
+        if (q.isBlank()) { msg.text = tr("请先输入关键词"); return }
+        msg.text = tr("正在搜索…")
+        listBox.removeAllViews()
+        Thread({
+            val r = runCatching { YtMusic.search(q) }
+            h.post {
+                r.onSuccess { items ->
+                    if (items.isEmpty()) { msg.text = tr("没有找到结果"); return@onSuccess }
+                    msg.text = tr("找到 {0} 个结果 · 点一下播放", items.size)
+                    items.forEach { it2 ->
+                        listBox.addView(chip("${it2.title.take(38)}  ${YtMusic.fmt(it2.seconds)}", 0x33FFFFFF) {
+                            YtMusic.play(applicationContext, it2); refresh(true)
+                        })
+                    }
+                }.onFailure { msg.text = tr("搜索失败：{0}", it.message ?: "") }
+            }
+        }, "YtSearch").start()
+    }
+
+    // ---------------------------------------------------------------- หน้าต่างตั้งค่า / ทดสอบ AI
+    private fun toggleAiTalk() {
+        if (AiTalk.running) { AiTalk.stop() } else {
+            if (GeminiAi.apiKey(applicationContext).isEmpty()) {
+                toast(tr("先填 Gemini API Key")); showAiDialog(); return
+            }
+            AiTalk.start(applicationContext)
+        }
+        h.postDelayed({ refresh(true) }, 200)
+    }
+
+    private fun showAiDialog() {
+        val ctx = applicationContext
+        val d = overlayDialog()
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(sdp(14), sdp(12), sdp(14), sdp(12)) }
+        val key = android.widget.EditText(this).apply {
+            hint = tr("Gemini API Key"); setText(GeminiAi.apiKey(ctx)); setSingleLine(true)
+            setTextColor(Color.WHITE); setHintTextColor(0xFF888888.toInt()); textSize = 13f
+        }
+        val persona = android.widget.EditText(this).apply {
+            hint = tr("说话风格 / 人设"); setText(GeminiAi.persona(ctx)); setSingleLine(false); minLines = 2
+            setTextColor(Color.WHITE); setHintTextColor(0xFF888888.toInt()); textSize = 13f
+        }
+        val chatSpin = android.widget.Spinner(this).apply {
+            adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item,
+                GeminiAi.CHAT_MODELS.map { it.first }).also { }
+            setSelection(GeminiAi.CHAT_MODELS.indexOfFirst { it.first == GeminiAi.chatModel(ctx) }.coerceAtLeast(0))
+        }
+        val ttsSpin = android.widget.Spinner(this).apply {
+            adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item,
+                GeminiAi.TTS_MODELS.map { it.first })
+            setSelection(GeminiAi.TTS_MODELS.indexOfFirst { it.first == GeminiAi.ttsModel(ctx) }.coerceAtLeast(0))
+        }
+        val voiceSpin = android.widget.Spinner(this).apply {
+            adapter = android.widget.ArrayAdapter(this@LiveFloatService, android.R.layout.simple_spinner_dropdown_item,
+                GeminiAi.VOICES.map { "${it.first} · ${it.second}" })
+            setSelection(GeminiAi.VOICES.indexOfFirst { it.first == GeminiAi.voice(ctx) }.coerceAtLeast(0))
+        }
+        val msg = TextView(this).apply {
+            setTextColor(0xFFAAAAAA.toInt()); textSize = 11f
+            text = tr("一个密钥搞定：听（声音→文字）+ 想 + 说（TTS）· 一句话约 0.03 元")
+        }
+        box.addView(label(tr("Gemini API Key"))); box.addView(key)
+        box.addView(space(6)); box.addView(label(tr("对话模型"))); box.addView(chatSpin)
+        box.addView(space(6)); box.addView(label(tr("TTS 模型"))); box.addView(ttsSpin)
+        box.addView(space(6)); box.addView(label(tr("音色"))); box.addView(voiceSpin)
+        box.addView(space(6)); box.addView(label(tr("说话风格 / 人设"))); box.addView(persona)
+        box.addView(space(8)); box.addView(msg)
+        val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        btns.addView(chip(tr("测试"), 0x554682FF) {
+            val c = GeminiAi.CHAT_MODELS[chatSpin.selectedItemPosition].first
+            val t = GeminiAi.TTS_MODELS[ttsSpin.selectedItemPosition].first
+            val v = GeminiAi.VOICES[voiceSpin.selectedItemPosition].first
+            GeminiAi.save(ctx, key.text.toString(), c, t, v, persona.text.toString())
+            msg.text = tr("正在测试…")
+            Thread({ val r = runCatching { GeminiAi.test(ctx) }; h.post { msg.text = r.getOrElse { tr("测试未通过：{0}", it.message ?: "") } } }, "AiTest").start()
+        })
+        btns.addView(chip(tr("保存"), ACCENT) {
+            GeminiAi.save(ctx, key.text.toString(),
+                GeminiAi.CHAT_MODELS[chatSpin.selectedItemPosition].first,
+                GeminiAi.TTS_MODELS[ttsSpin.selectedItemPosition].first,
+                GeminiAi.VOICES[voiceSpin.selectedItemPosition].first,
+                persona.text.toString())
+            toast(tr("已保存")); h.postDelayed({ refresh(true) }, 150)
+        })
+        btns.addView(chip(tr("关闭"), 0x33FFFFFF) { d.dismiss() })
+        box.addView(space(6)); box.addView(btns)
+        d.setContentView(android.widget.ScrollView(this).apply { addView(box) })
+        d.show()
+    }
+
+    private fun toast(t: String) {
+        android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_SHORT).show()
     }
 
     private fun paintRec(st: UiState?) {

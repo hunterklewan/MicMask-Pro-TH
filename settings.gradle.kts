@@ -14,6 +14,8 @@ dependencyResolutionManagement {
         mavenCentral()
         // Alkove 端侧声纹聚焦 SDK（Apache-2.0）：只从这里取 ai.alkove，其它依赖不查这个仓库
         maven("https://maven.alkove.ai") { content { includeGroup("ai.alkove") } }
+        // NewPipeExtractor（GPL-3.0，与本项目同许可）：YouTube 搜索/取音频流。只从 JitPack 取这一组
+        maven("https://jitpack.io") { content { includeGroup("com.github.TeamNewPipe") } }
     }
 }
 
