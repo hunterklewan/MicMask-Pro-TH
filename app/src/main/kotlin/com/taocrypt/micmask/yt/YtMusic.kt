@@ -40,6 +40,23 @@ object YtMusic {
 
     data class Item(val title: String, val seconds: Int, val url: String, val uploader: String)
 
+    /** เวลาที่เล่นไปแล้ว / ความยาวคลิป (วินาที) — ใช้แสดงในหน้าต่างลอย */
+    @Volatile var durSec: Int = 0
+        private set
+    @Volatile var playedMs: Long = 0
+        private set
+    private var pushedSamples: Long = 0
+
+    fun playedSec(): Int = (playedMs / 1000).toInt()
+
+    /** "1:23 / 3:45" (ว่างถ้าไม่ได้เล่น) */
+    fun progressText(): String =
+        if (playing.isEmpty()) "" else "${fmt(playedSec())} / ${fmt(durSec)}"
+
+    private fun resetProgress(totalSec: Int) {
+        durSec = totalSec.coerceAtLeast(0); playedMs = 0; pushedSamples = 0
+    }
+
     @Volatile var playing: String = ""          // ชื่อเพลงที่กำลังเล่น ("" = หยุด)
         private set
     @Volatile var busy: String = ""             // สถานะ interim (กำลังค้นหา/ดาวน์โหลด)
@@ -155,8 +172,8 @@ object YtMusic {
         } finally { busy = "" }
     }
 
-    /** หาลิงก์เสียงที่ดีที่สุด (เอา m4a/aac ก่อน เพื่อถอดเสียงเสถียร) */
-    private fun resolveAudioUrl(pageUrl: String): Pair<String, String> {
+    /** หาลิงก์เสียงที่ดีที่สุด (เอา m4a/aac ก่อน เพื่อถอดเสียงเสถียร) → url, title, lengthSec */
+    private fun resolveAudioUrl(pageUrl: String): Triple<String, String, Int> {
         ensureInit()
         val svc = ServiceList.YouTube
         val info = StreamInfo.getInfo(svc, pageUrl)
@@ -169,7 +186,7 @@ object YtMusic {
             ?: throw IllegalStateException(tr("没有找到这个视频的音轨"))
         val title = info.name ?: ""
         L.i("YouTube resolve '${title.take(40)}' ${pick.format?.mimeType} ${pick.averageBitrate}kbps")
-        return pick.content to (title)
+        return Triple(pick.content, title, info.duration.toInt())
     }
 
     // ------------------------------------------------------------------ playback
@@ -188,6 +205,7 @@ object YtMusic {
         stopReq = false
         playing = item.title
         val app = ctx.applicationContext
+        resetProgress(item.seconds)
         loadGain(app)
         runCatching { remember(app, item) }
         worker = Thread({
@@ -198,13 +216,15 @@ object YtMusic {
 
     private fun playBlocking(ctx: Context, item: Item) {
         busy = tr("正在取音频流…")
-        val (audioUrl, title) = resolveAudioUrl(item.url)
+        val (audioUrl, title, dur) = resolveAudioUrl(item.url)
+        if (dur > 0) durSec = dur
         val f = cacheAudio(ctx, audioUrl, item)
         if (stopReq) return
         busy = ""
         L.i("YouTube เล่น: ${title.take(50)} (${f.length() / 1024} KB)")
         do {
             decodeAndPush(f)
+            if (loop && !stopReq) resetProgress(durSec)
         } while (loop && !stopReq)
         if (!stopReq) { playing = "" }
     }
@@ -307,6 +327,11 @@ object YtMusic {
             val q = MicInjector.pushExtra(part, gain)
             if (q < 0) throw IllegalStateException(tr("麦克风通道没开（先开变声或普通模式）"))
             p += take
+            pushedSamples += take
+            // ตำแหน่งที่ผู้ฟังได้ยินจริง = ที่ดันเข้าไปแล้ว − ที่ยังค้างในคิวของ injector
+            val queued = MicInjector.extraBuf().coerceAtLeast(0)
+            playedMs = (pushedSamples * 1000L / SR_OUT - queued).coerceAtLeast(0L)
+            if (durSec <= 0) durSec = (pushedSamples / SR_OUT).toInt()
             var guard = 0
             while (!stopReq && MicInjector.extraBuf() > 600 && guard++ < 300) Thread.sleep(20)
         }

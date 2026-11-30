@@ -82,6 +82,7 @@ class LiveFloatService : Service() {
     private lateinit var recRow: LinearLayout
     private lateinit var sfxRow: LinearLayout
     private lateinit var musicRow: LinearLayout
+    private var musicProg: TextView? = null
     private lateinit var aiRow: LinearLayout
     private var lastSfxKey = ""
     private var lastMusicKey = ""
@@ -568,6 +569,16 @@ class LiveFloatService : Service() {
                 text = now; setTextColor(if (YtMusic.playing.isNotEmpty()) 0xFF7AB8FF.toInt() else 0xFFAAAAAA.toInt())
                 textSize = 11f * ps; setPadding(sdp(2), sdp(4), 0, 0); isSingleLine = true; ellipsize = android.text.TextUtils.TruncateAt.END
             })
+            musicProg = TextView(this).apply {
+                setTextColor(0xFF7AB8FF.toInt()); textSize = 11f * ps; typeface = Typeface.MONOSPACE
+                setPadding(sdp(2), sdp(2), 0, 0)
+            }
+            musicRow.addView(musicProg)
+        }
+        musicProg?.let { pv ->
+            val txt = YtMusic.progressText()
+            pv.visibility = if (txt.isEmpty()) View.GONE else View.VISIBLE
+            if (pv.text.toString() != txt) pv.text = txt
         }
         val ak = "${AiTalk.running}|${AiTalk.status}|${AiTalk.lastReply.take(24)}"
         if (force || ak != lastAiKey) {
