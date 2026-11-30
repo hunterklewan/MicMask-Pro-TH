@@ -1480,5 +1480,7 @@
   "清空历史": "Clear history",
   "还没有记录 · 播过的歌会出现在这里": "Nothing yet · played songs show up here",
   "已从记录中删除": "Removed from history",
-  "说明: 3.5-flash-lite ถูกสุด · flash-tts แพงกว่า lite 1.5 เท่าแต่ไทยชัดกว่า": "Note: 3.5-flash-lite is cheapest · flash-tts costs 1.5x lite but its Thai is clearer"
+  "说明: 3.5-flash-lite ถูกสุด · flash-tts แพงกว่า lite 1.5 เท่าแต่ไทยชัดกว่า": "Note: 3.5-flash-lite is cheapest · flash-tts costs 1.5x lite but its Thai is clearer",
+  "回答风格": "Reply style",
+  "今天调用 {0} 次 · 1 次回答 = 2 次请求（听+想、说）": "{0} calls today · 1 reply = 2 requests (listen+think, speak)"
 }

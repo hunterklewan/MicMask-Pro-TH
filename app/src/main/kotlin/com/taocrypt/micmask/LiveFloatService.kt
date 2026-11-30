@@ -221,7 +221,7 @@ class LiveFloatService : Service() {
     /** 右下角缩放柄：长按后拖动缩放控制窗，松手保存 */
     private var bodyScroll: android.widget.ScrollView? = null
     /** 控制窗宽高（px）：宽默认 268dp，高 0 = 随内容 */
-    private fun panelW() = Prefs.main(applicationContext).getInt("lf_panel_w", 268).let { minOf(dp(it), screen().first - dp(8)) }
+    private fun panelW() = Prefs.main(applicationContext).getInt("lf_panel_w", 318).let { minOf(dp(it), screen().first - dp(8)) }
     private fun panelH() = Prefs.main(applicationContext).getInt("lf_panel_h", 0).let { if (it <= 0) ViewGroup.LayoutParams.WRAP_CONTENT else minOf(dp(it), screen().second - dp(80)) }
     private fun scrollLp(ph: Int) = if (ph == ViewGroup.LayoutParams.WRAP_CONTENT) LinearLayout.LayoutParams(-1, -2) else LinearLayout.LayoutParams(-1, 0, 1f)
 
@@ -734,9 +734,27 @@ class LiveFloatService : Service() {
             GeminiAi.TTS_MODELS.indexOfFirst { it.first == GeminiAi.ttsModel(ctx) })
         val voiceSpin = spinner(GeminiAi.VOICES.map { "${it.first} · ${it.second}" },
             GeminiAi.VOICES.indexOfFirst { it.first == GeminiAi.voice(ctx) })
+        val curPersona = GeminiAi.persona(ctx)
+        val styleIdx = GeminiAi.PERSONAS.indexOfFirst { it.prompt == curPersona }.let { if (it < 0) 1 else it }
+        val styleSpin = spinner(GeminiAi.PERSONAS.map { it.label }, styleIdx)
+        var styleReady = false
+        styleSpin.post { styleReady = true }
         val modelInfo = TextView(this).apply {
             setTextColor(0xFF8A8A8A.toInt()); textSize = 10.5f * ps; setPadding(sdp(2), sdp(2), 0, 0)
             text = tr("说明: 3.5-flash-lite ถูกสุด · flash-tts แพงกว่า lite 1.5 เท่าแต่ไทยชัดกว่า")
+        }
+        val usage = TextView(this).apply {
+            setTextColor(0xFF8A8A8A.toInt()); textSize = 10.5f * ps; setPadding(sdp(2), sdp(2), 0, 0)
+            text = tr("今天调用 {0} 次 · 1 次回答 = 2 次请求（听+想、说）", GeminiAi.requestsToday(ctx))
+        }
+        // เลือกสไตล์แล้วเติมลงช่อง persona ให้เลย (แก้ต่อได้)
+        styleSpin.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: android.widget.AdapterView<*>?, v: View?, pos: Int, id: Long) {
+                if (!styleReady) return
+                val pz = GeminiAi.PERSONAS.getOrNull(pos) ?: return
+                persona.setText(pz.prompt)
+            }
+            override fun onNothingSelected(p: android.widget.AdapterView<*>?) {}
         }
         val msg = TextView(this).apply {
             setTextColor(0xFFAAAAAA.toInt()); textSize = 11f
@@ -750,8 +768,10 @@ class LiveFloatService : Service() {
         box.addView(space(8)); box.addView(label(tr("TTS 模型"))); box.addView(ttsSpin)
         box.addView(space(8)); box.addView(label(tr("音色"))); box.addView(voiceSpin)
         box.addView(modelInfo)
+        box.addView(space(8)); box.addView(label(tr("回答风格"))); box.addView(styleSpin)
         box.addView(space(8)); box.addView(label(tr("说话风格 / 人设"))); box.addView(persona)
         box.addView(space(8)); box.addView(msg)
+        box.addView(usage)
         val btns = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         btns.addView(chip(tr("测试"), 0x554682FF) {
             val (c, t, v) = chosen()

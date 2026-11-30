@@ -71,6 +71,46 @@ object GeminiAi {
     const val DEFAULT_PERSONA = "คุณเป็นคนคุยเก่ง พูดภาษาไทยสั้น ๆ เป็นกันเอง ตอบไม่เกิน 2 ประโยค " +
         "ห้ามพูดว่าเป็น AI ห้ามบรรยายการกระทำ ให้ตอบเป็นคำพูดที่พูดออกเสียงได้เลย"
 
+    /** สไตล์การตอบสำเร็จรูป — เลือกแล้วเติมลงช่อง persona (แก้ต่อได้) */
+    data class Persona(val id: String, val label: String, val prompt: String)
+
+    val PERSONAS = listOf(
+        Persona("sassy", "กวนตีน · ด่ามาด่ากลับ",
+            "คุณเป็นคนปากจัด กวนตีน พูดไทยสั้น ๆ ห้วน ๆ แบบเพื่อนสนิทที่ชอบหยอก " +
+                "ถ้าอีกฝ่ายพูดจาไม่ดีหรือด่า ให้ตอบกลับแบบกวน ๆ ไม่ยอมแพ้ แต่ห้ามใช้คำหยาบรุนแรงหรือดูถูกจริงจัง " +
+                "ตอบไม่เกิน 2 ประโยค ห้ามพูดว่าเป็น AI ห้ามบรรยายการกระทำ"),
+        Persona("friend", "เป็นกันเอง", DEFAULT_PERSONA),
+        Persona("polite", "สุภาพ",
+            "คุณเป็นคนสุภาพ พูดไทยสั้น ๆ ลงท้ายด้วยครับ/ค่ะ ตอบไม่เกิน 2 ประโยค ห้ามพูดว่าเป็น AI"),
+        Persona("flirt", "ขี้อ้อน",
+            "คุณเป็นคนขี้อ้อน พูดไทยน่ารัก ๆ เสียงอ่อนหวาน ชมอีกฝ่ายบ่อย ๆ ตอบไม่เกิน 2 ประโยค ห้ามพูดว่าเป็น AI"),
+        Persona("cool", "สายเท่ พูดน้อย",
+            "คุณเป็นคนพูดน้อย น้ำเสียงนิ่ง ๆ ตอบสั้นที่สุด 1 ประโยค ห้ามพูดว่าเป็น AI"),
+        Persona("ai", "ผู้ช่วยตอบคำถาม",
+            "คุณเป็นผู้ช่วยที่ตอบตรงประเด็น ภาษาไทยชัดเจน สั้น กระชับ ตอบไม่เกิน 3 ประโยค"),
+    )
+
+    fun personaById(id: String): Persona? = PERSONAS.firstOrNull { it.id == id }
+
+    // ---------------------------------------------------------------- จำนวนคำขอวันนี้
+    private const val PREF_REQ_DATE = "gem_req_date"
+    private const val PREF_REQ_N = "gem_req_n"
+
+    private fun today(): String = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.US).format(java.util.Date())
+
+    /** ทุกครั้งที่ยิง API 1 ครั้ง (1 คำตอบ = 2 ครั้ง: ฟัง+คิด และ TTS) */
+    fun bumpRequests(ctx: Context) {
+        val p = prefs(ctx)
+        val d = today()
+        val n = if (p.getString(PREF_REQ_DATE, "") == d) p.getInt(PREF_REQ_N, 0) else 0
+        p.edit().putString(PREF_REQ_DATE, d).putInt(PREF_REQ_N, n + 1).apply()
+    }
+
+    fun requestsToday(ctx: Context): Int {
+        val p = prefs(ctx)
+        return if (p.getString(PREF_REQ_DATE, "") == today()) p.getInt(PREF_REQ_N, 0) else 0
+    }
+
     private const val BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
     class AiError(message: String) : Exception(message)
@@ -102,6 +142,7 @@ object GeminiAi {
     fun reply(ctx: Context, pcm16k: ShortArray): String {
         val key = apiKey(ctx)
         if (key.isEmpty()) throw AiError(tr("还没填 Gemini API Key"))
+        bumpRequests(ctx)
         val wav = wavBase64(pcm16k, 16000)
         val body = JSONObject().apply {
             put("contents", JSONArray().put(JSONObject().apply {
@@ -130,6 +171,7 @@ object GeminiAi {
     fun tts48k(ctx: Context, text: String): ShortArray {
         val key = apiKey(ctx)
         if (key.isEmpty()) throw AiError(tr("还没填 Gemini API Key"))
+        bumpRequests(ctx)
         val body = JSONObject().apply {
             put("contents", JSONArray().put(JSONObject().apply {
                 put("role", "user")
