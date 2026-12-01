@@ -1,0 +1,1011 @@
+{
+  "version": 1,
+  "base": [],
+  "models": [
+    {
+      "id": "AnniePants",
+      "name": "แอนนี่",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "female",
+      "files": [
+        {
+          "name": "AnniePants_e1000_s4950.zip",
+          "url": "https://huggingface.co/notiscBalbalEko/myrvcmodel/resolve/main/AnniePants_e1000_s4950.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Thairaemon",
+      "name": "ไทยราเม็ง",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Thairaemon.zip",
+          "url": "https://huggingface.co/spongebobbletea/sponge/resolve/main/Thairaemon.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "OonoTsukuyo",
+      "name": "โอโนะ สึคุโยะ",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "OonoTsukuyo.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OonoTsukuyo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "LuffyJune",
+      "name": "ลัฟฟี่",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "male",
+      "files": [
+        {
+          "name": "LuffyJune.zip",
+          "url": "https://huggingface.co/Bxnus/LuffyJune/resolve/main/LuffyJune.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Prayuth",
+      "name": "ประยุทธ์",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "male",
+      "files": [
+        {
+          "name": "prayut000.zip",
+          "url": "https://huggingface.co/Stevenojob/prayut/resolve/main/prayut000.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Frieren",
+      "name": "ฟรีเรน",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Frieren.zip",
+          "url": "https://huggingface.co/orhay1/RVC_Frieren/resolve/main/Frieren.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Chiikawa",
+      "name": "จีอิคาวะ",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Chiikawa.zip",
+          "url": "https://huggingface.co/Utakatatata/rvc-Chiikawa/resolve/main/Chiikawa.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Nezuko",
+      "name": "เนซึโกะ",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "NezukoKamado-Rmvpe-135.zip",
+          "url": "https://huggingface.co/brookieisthatyou/NezukoKamado-RVCv2/resolve/main/NezukoKamado-Rmvpe-135.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Gojo",
+      "name": "โกโจ",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "male",
+      "files": [
+        {
+          "name": "GojoENG.zip",
+          "url": "https://huggingface.co/AshKetchupMustard/GojoEnglishDubRvcV2/resolve/main/GojoENG.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Nokotan",
+      "name": "โนโคตัน",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "nokotan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nokotan.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Chuchu",
+      "name": "ชูชู",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "chuchu.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chuchu.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Momo",
+      "name": "โมโมะ",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "momo.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/momo.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Paimon",
+      "name": "ไพมอน",
+      "author": "community RVC",
+      "desc": "เสียง原有ที่ทดสอบแล้ว",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "PaimonEN.zip",
+          "url": "https://huggingface.co/ClementineRVC/paimon/resolve/main/PaimonEN.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Tsukuyomi",
+      "name": "สึคุโยมิจัง",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC v1 48k 256d (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Tsukuyomi.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tsukuyomi_contentvec_256/tsukuyomi48k-100.pth",
+          "sha256": "",
+          "size": 55130351
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "KikotoKurage",
+      "name": "黄琴海月",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC 256d + index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "KikotoKurage.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_kurage_48k_256/kikoto_kurage.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "KikotoKurage.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_kurage_48k_256/added_IVF2997_Flat_nprobe_11.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "KikotoMahiro",
+      "name": "黄琴まひろ",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC 256d + index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "KikotoMahiro.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_mahiro_48k_256/kikoto_mahiro.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "KikotoMahiro.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/kikoto_mahiro_48k_256/added_IVF4833_Flat_nprobe_12.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "TokinaShigure",
+      "name": "刻鳴時雨",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC 256d + index",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "TokinaShigure.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tokina_sigure/Shigure.pth",
+          "sha256": "",
+          "size": 0
+        },
+        {
+          "name": "TokinaShigure.index",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/tokina_sigure/added_IVF1572_Flat_nprobe_9.index.bin",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "Amitaro",
+      "name": "あみたろ",
+      "author": "wok000/vcclient_model",
+      "desc": "RVC 256d + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "Amitaro.pth",
+          "url": "https://huggingface.co/wok000/vcclient_model/resolve/main/rvc/amitaro_contentvec_256/amitaro48k-100.pth",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "ry_chidorimichiru_v2",
+      "name": "Chidorimichiru V2 (v2)",
+      "author": "ryzusaku/rvc_v2_models",
+      "desc": "RVC v2 retrain",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "ChidoriMichiru_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/ChidoriMichiru_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "ry_nanagamirin_v2",
+      "name": "Nanagamirin V2 (v2)",
+      "author": "ryzusaku/rvc_v2_models",
+      "desc": "RVC v2 retrain",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "NanagamiRin_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/NanagamiRin_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "ry_okiaoi_v2",
+      "name": "Okiaoi V2 (v2)",
+      "author": "ryzusaku/rvc_v2_models",
+      "desc": "RVC v2 retrain",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "OkiAoi_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/OkiAoi_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "ry_yuragimomoka_v2",
+      "name": "Yuragimomoka V2 (v2)",
+      "author": "ryzusaku/rvc_v2_models",
+      "desc": "RVC v2 retrain",
+      "license": "third-party",
+      "gender": "anime",
+      "files": [
+        {
+          "name": "YuragiMomoka_v2.zip",
+          "url": "https://huggingface.co/ryzusaku/rvc_v2_models/resolve/main/YuragiMomoka_v2.zip",
+          "sha256": "",
+          "size": 0
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_sweeptosho",
+      "name": "Sweeptosho",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 313MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sweeptosho.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sweeptosho.zip",
+          "sha256": "",
+          "size": 328430913
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_arale_klm",
+      "name": "Arale Klm",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 310MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "arale_klm.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/arale_klm.zip",
+          "sha256": "",
+          "size": 324540563
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_arale",
+      "name": "Arale",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 309MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "arale.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/arale.zip",
+          "sha256": "",
+          "size": 323903428
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_roca_act2.1",
+      "name": "Roca Act2.1",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 295MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "roca_act2.1.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/roca_act2.1.zip",
+          "sha256": "",
+          "size": 309340642
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_fusaichipandora",
+      "name": "Fusaichipandora",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 276MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "fusaichipandora.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/fusaichipandora.zip",
+          "sha256": "",
+          "size": 289231417
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_reddesire",
+      "name": "Reddesire",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 275MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "reddesire.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/reddesire.zip",
+          "sha256": "",
+          "size": 288595784
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_chocola_yagiyuki_act2_full",
+      "name": "Chocola Yagiyuki Act2 Full",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 261MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "chocola_yagiyuki_act2_full.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/chocola_yagiyuki_act2_full.zip",
+          "sha256": "",
+          "size": 273715323
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_hishiakebono",
+      "name": "Hishiakebono",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 261MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hishiakebono.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hishiakebono.zip",
+          "sha256": "",
+          "size": 273659706
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_kawakamiprincess_lg2.9",
+      "name": "Kawakamiprincess Lg2.9",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 253MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kawakamiprincess_lg2.9.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kawakamiprincess_lg2.9.zip",
+          "sha256": "",
+          "size": 265592980
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_kawakamiprincess",
+      "name": "Kawakamiprincess",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 251MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kawakamiprincess.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kawakamiprincess.zip",
+          "sha256": "",
+          "size": 263466172
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_supercreek",
+      "name": "Supercreek",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 247MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "supercreek.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/supercreek.zip",
+          "sha256": "",
+          "size": 258641379
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_sugakimary",
+      "name": "Sugakimary",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 244MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "sugakimary.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/sugakimary.zip",
+          "sha256": "",
+          "size": 255763578
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_almondeye",
+      "name": "Almondeye",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 244MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "almondeye.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/almondeye.zip",
+          "sha256": "",
+          "size": 255374323
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_roca_act2",
+      "name": "Roca Act2",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 241MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "roca_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/roca_act2.zip",
+          "sha256": "",
+          "size": 252767632
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_an_v2",
+      "name": "An V2",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 241MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "an_v2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/an_v2.zip",
+          "sha256": "",
+          "size": 252210499
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_agnesdigital",
+      "name": "Agnesdigital",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 230MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "agnesdigital.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/agnesdigital.zip",
+          "sha256": "",
+          "size": 241338044
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_copanorickey",
+      "name": "Copanorickey",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 228MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "copanorickey.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/copanorickey.zip",
+          "sha256": "",
+          "size": 239247375
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_smartfalcon",
+      "name": "Smartfalcon",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 227MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "smartfalcon.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/smartfalcon.zip",
+          "sha256": "",
+          "size": 237670805
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_shamiko_act2",
+      "name": "Shamiko Act2",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 225MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "shamiko_act2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/shamiko_act2.zip",
+          "sha256": "",
+          "size": 235616660
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_dantsuflame",
+      "name": "Dantsuflame",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 224MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "dantsuflame.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/dantsuflame.zip",
+          "sha256": "",
+          "size": 235395911
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_kitasanblack",
+      "name": "Kitasanblack",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 222MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "kitasanblack.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/kitasanblack.zip",
+          "sha256": "",
+          "size": 232397362
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_nonokav2",
+      "name": "Nonokav2",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 220MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "nonokav2.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/nonokav2.zip",
+          "sha256": "",
+          "size": 230932478
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_satonodiamond",
+      "name": "Satonodiamond",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 218MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "satonodiamond.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/satonodiamond.zip",
+          "sha256": "",
+          "size": 228666044
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_hakui_koyori",
+      "name": "Hakui Koyori",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 217MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "hakui_koyori.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/hakui_koyori.zip",
+          "sha256": "",
+          "size": 227536404
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_runie",
+      "name": "Runie",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 217MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "runie.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/runie.zip",
+          "sha256": "",
+          "size": 227100549
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_wakou_minori",
+      "name": "Wakou Minori",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 213MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "wakou_minori.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/wakou_minori.zip",
+          "sha256": "",
+          "size": 223526244
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_saki_chan",
+      "name": "Saki Chan",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 213MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "saki_chan.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/saki_chan.zip",
+          "sha256": "",
+          "size": 223518689
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_specialweek",
+      "name": "Specialweek",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 212MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "specialweek.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/specialweek.zip",
+          "sha256": "",
+          "size": 222066599
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_daitakuhelios",
+      "name": "Daitakuhelios",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 209MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "daitakuhelios.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/daitakuhelios.zip",
+          "sha256": "",
+          "size": 219242642
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "sx_vivlos",
+      "name": "Vivlos",
+      "author": "sxndypz/rvc-v2-models",
+      "desc": "เทรนหนัก/索引ใหญ่ เหมาะ SM-X730 / Android 16 / arm64-v8a / 8-core / 11GB RAM 209MB",
+      "license": "third-party",
+      "gender": "other",
+      "files": [
+        {
+          "name": "vivlos.zip",
+          "url": "https://huggingface.co/sxndypz/rvc-v2-models/resolve/main/vivlos.zip",
+          "sha256": "",
+          "size": 219130827
+        }
+      ],
+      "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+    },
+    {
+      "id": "IchigoDub400",
+      "name": "อิจิโกะ (พากย์อังกฤษ 400ep)",
+      "author": "adham121/ichigo-dub-400",
+      "desc": "RVC v2 + IVF-Flat index",
+      "license": "openrail",
+      "gender": "male",
+      "files": [
+        {
+          "name": "IchigoDub400.pth",
+          "url": "https://huggingface.co/adham121/ichigo-dub-400/resolve/main/ichigodub-400e.pth",
+          "sha256": "",
+          "size": 55224197
+        },
+        {
+          "name": "IchigoDub400.index",
+          "url": "https://huggingface.co/adham121/ichigo-dub-400/resolve/main/added_IVF410_Flat_nprobe_1_ichigodub_v2.index",
+          "sha256": "",
+          "size": 50613779
+        }
+      ]
+    },
+    {
+      "id": "Ichigo",
+      "name": "อิจิโกะ",
+      "author": "phant0m4r/ichigo",
+      "desc": "RVC Ichigo zip",
+      "license": "openrail",
+      "gender": "male",
+      "files": [
+        {
+          "name": "Ichigo.zip",
+          "url": "https://huggingface.co/phant0m4r/ichigo/resolve/main/Ichigo.zip",
+          "sha256": "",
+          "size": 124086582
+        }
+      ]
+    },
+    {
+      "id": "okiba_man_C",
+      "name": "หล่อเจ้าชู้ (man-C)",
+      "author": "ttttdiva/rvc_okiba",
+      "desc": "チャラそうなお兄さん · RVC v2 + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "creativeml-openrail-m",
+      "gender": "male",
+      "files": [
+        {
+          "name": "man_C.pth",
+          "url": "https://huggingface.co/ttttdiva/rvc_okiba/resolve/main/models/man_C/man_C.pth",
+          "sha256": "",
+          "size": 55232000
+        }
+      ]
+    },
+    {
+      "id": "okiba_man_E",
+      "name": "หล่อเท่ห์ (man-E)",
+      "author": "ttttdiva/rvc_okiba",
+      "desc": "キザっぽい男 · RVC v2 + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "creativeml-openrail-m",
+      "gender": "male",
+      "files": [
+        {
+          "name": "man_E.pth",
+          "url": "https://huggingface.co/ttttdiva/rvc_okiba/resolve/main/models/man_E/man_E.pth",
+          "sha256": "",
+          "size": 55232000
+        }
+      ]
+    },
+    {
+      "id": "okiba_man_F",
+      "name": "หล่ออ่อนโยน (man-F)",
+      "author": "ttttdiva/rvc_okiba",
+      "desc": "優しそうなお兄さん · RVC v2 + index (index ไม่รองรับ ใช้แบบไม่มี retrieval)",
+      "license": "creativeml-openrail-m",
+      "gender": "male",
+      "files": [
+        {
+          "name": "man_F.pth",
+          "url": "https://huggingface.co/ttttdiva/rvc_okiba/resolve/main/models/man_F/man_F.pth",
+          "sha256": "",
+          "size": 55232000
+        }
+      ]
+    },
+    {
+      "id": "KeiichiMaebara",
+      "name": "เคอิจิ (Higurashi)",
+      "author": "Greenoguy/HigurashiRVCModels",
+      "desc": "RVC v2 48k 150 epochs",
+      "license": "openrail",
+      "gender": "male",
+      "files": [
+        {
+          "name": "KeiichiMaebara.zip",
+          "url": "https://huggingface.co/Greenoguy/HigurashiRVCModels/resolve/main/KeiichiMaebara.zip",
+          "sha256": "",
+          "size": 381351380
+        }
+      ]
+    }
+  ],
+  "app_spec": "com.taocrypt.micmask.profiles | 2.1.1-alpha.9-th-profiles | code 160 | minSdk 26 / targetSdk 34 / compileSdk 37 | arm64-v8a | NDK 28.2.13676358"
+}

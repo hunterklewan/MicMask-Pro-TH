@@ -36,7 +36,7 @@ object PthConvert {
                 if (miss.isNotEmpty()) throw IllegalStateException(tr("模板缺失：{0}", miss.joinToString()))
                 val emb = if (inf.version == "v2") 768 else 256
                 val cal = PthImport.readCal(File(work, "cal.bin"), emb)
-                val vid = displayName.substringBeforeLast('.').replace(Regex("[^\\p{L}\\p{N}-]+"), "_").trim('_').ifEmpty { "pth" }
+                val vid = ModelStore.voiceId(displayName)
                 val dir = ModelStore.internalDir(ctx).also { it.mkdirs() }
                 val env = OrtEnvironment.getEnvironment()
                 val threads = (Runtime.getRuntime().availableProcessors() / 2).coerceIn(2, 4)

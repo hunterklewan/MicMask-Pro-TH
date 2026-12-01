@@ -253,3 +253,16 @@ https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack46.zip 下载并
 须写明 VB-CABLE 的来源 www.vb-cable.com 以及「VB-CABLE 是捐赠软件，欢迎参与」。若在企业、机构等专业环境分发，须按数量向 VB-Audio 购买授权。
 VB-CABLE A+B、C+D 不可分发，MicMask 不附带。VB-CABLE 不是 GPL 软件，不受 MicMask 的 GPL-3.0 约束；MicMask 与 VB-Audio 无关联。
 
+### NewPipeExtractor（fork ไทย r2 ขึ้นไป — ฟีเจอร์เพลง YouTube）
+
+- [TeamNewPipe/NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) `v0.27.1` — **GNU GPL v3.0 or later**
+  ใช้เพียงเพื่อค้นหาและดึง URL ของแทร็กเสียงจาก YouTube (ใช้เฉพาะการค้นหา/รับ URL ของแทร็กเสียงเท่านั้น) (ไม่มีการรวมเนื้อหาใด ๆ) — ซอร์สโค้ดของไลบรารีได้จากลิงก์ด้านบน
+- ไลบรารีที่ NewPipeExtractor พึ่งพา (ดึงจาก Maven ตามที่ประกาศใน POM):
+  - `com.github.TeamNewPipe:nanojson` — MIT
+  - `org.jsoup:jsoup` — MIT
+  - `org.mozilla:rhino` — MPL-2.0
+  - `com.google.protobuf:protobuf-javalite` — BSD-3-Clause
+  - `com.google.code.findbugs:jsr305` — Apache-2.0
+
+การใช้งานฟีเจอร์นี้ต้องเป็นไปตามข้อกำหนดของ YouTube และกฎหมายลิขสิทธิ์ — ใช้กับเนื้อหาที่ผู้ใช้มีสิทธิ์เท่านั้น
+MicMask ไทยฟอร์กไม่มีการบันทึก เผยแพร่ หรือฝังเนื้อหาที่มีลิขสิทธิ์ใด ๆ และไม่มีส่วนเกี่ยวข้องกับ YouTube/Google

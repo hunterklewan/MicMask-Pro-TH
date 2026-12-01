@@ -1087,6 +1087,23 @@ object MicInjector {
 
     fun stopSfx() { runCatching { call(InjectorService.TX_SFX_STOP) { } } }
 
+    // ---------------------------------------------------------------- 外部音源 (fork r2)
+    /** AI 说话 / 音乐：按块推 48k 单声道 s16le PCM，混在效果链之后。返回注入侧队列毫秒（<0 失败） */
+    fun pushExtra(pcm: ShortArray, gain: Float = 1f): Int = runCatching {
+        if (pcm.isEmpty()) return@runCatching 0
+        val b = ByteArray(pcm.size * 2)
+        for (i in pcm.indices) { b[2 * i] = (pcm[i].toInt() and 0xff).toByte(); b[2 * i + 1] = ((pcm[i].toInt() shr 8) and 0xff).toByte() }
+        call(InjectorService.TX_MUSIC_PUSH, { it.writeByteArray(b); it.writeFloat(gain) }) { it.readInt() }
+    }.getOrDefault(-1)
+
+    fun stopExtra() { runCatching { call(InjectorService.TX_MUSIC_STOP) { } } }
+
+    /** AI 模式：true = ตัดเสียงไมค์เราออก เหลือแต่เสียง AI/เพลงที่ดังเข้าไมค์ปลายทาง */
+    fun setMuteVoice(on: Boolean) { runCatching { call(InjectorService.TX_MUTE_VOICE, { it.writeInt(if (on) 1 else 0) }) { } } }
+
+    /** 注入侧待播放的额外音源毫秒（-1 = 注入服务不支持/未连接） */
+    fun extraBuf(): Int = runCatching { call(InjectorService.TX_MUSIC_BUF) { it.readInt() } }.getOrDefault(-1)
+
     fun setMonitor(on: Boolean) {
         if (!liveOn) return
         runCatching { call(InjectorService.TX_LIVE_MONITOR, { it.writeInt(if (on) 1 else 0) }) { } }

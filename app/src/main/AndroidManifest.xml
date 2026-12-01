@@ -18,6 +18,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
     <!-- 悬浮小窗：让「一键播放待发语音」浮在 QQ 上面，不用来回切界面 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- 系统权限模式：只有刷了 tools/magisk-module（priv-app + privapp-permissions）才会被授予；普通安装下系统直接忽略，不影响其他模式 -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_ROUTING"
@@ -147,7 +148,7 @@
         <service
             android:name=".LiveFloatService"
             android:exported="false"
-            android:foregroundServiceType="mediaPlayback" />
+            android:foregroundServiceType="mediaPlayback|mediaProjection" />
         <service
             android:name=".LiveService"
             android:exported="false"

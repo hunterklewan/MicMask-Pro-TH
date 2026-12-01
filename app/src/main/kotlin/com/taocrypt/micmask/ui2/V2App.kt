@@ -1,6 +1,7 @@
 package com.taocrypt.micmask.ui2
 
 import com.taocrypt.micmask.QnnPack
+import com.taocrypt.micmask.benchText
 import com.taocrypt.micmask.tr
 
 import com.taocrypt.micmask.Prefs
@@ -441,7 +442,7 @@ private fun HeroCard(vm: MainViewModel, st: UiState, mode: Int) {
             }
             if (ai) Text(tr("音色 {0}", if (st.liveVoice.isEmpty()) tr("未安装") else vm.voiceLabel(st.liveVoice)) +
                 (if (st.voicePending.isNotEmpty()) " · " + tr("正在切换到 {0}…", vm.voiceLabel(st.voicePending))
-                 else if (st.liveBench.isNotEmpty()) " · ${st.liveBench}" else ""), fontSize = 13.sp, color = fg2, maxLines = 2)
+                 else if (st.liveBench.isNotEmpty()) " · ${benchText(st.liveBench)}" else ""), fontSize = 13.sp, color = fg2, maxLines = 2)
             if (st.speakerMode && !st.liveOn && mode < 2) {
                 Text(tr("普通模式（录播）：按住下方按钮录一句，松手自动转换并从扬声器播放；悬浮窗里也能按住录音。"),
                     fontSize = 12.sp, color = fg2)
@@ -764,13 +765,17 @@ private fun AiAdvanced(vm: MainViewModel, st: UiState) {
         onValueChangeFinished = { vm.commitAiTune() })
     Text(tr("让变声后的音量起伏跟着原声走，轻声说话也轻；越高越贴原声。默认关"), fontSize = 12.sp, color = Summary)
     var fmt by remember(vm.aiResetGen.intValue) { mutableStateOf(vm.aiFormant()) }
-    // 滑块按 0.1 取整
+    // 精细调节：滑块按 0.1 取整，右侧 −/+ 每次微调 0.1
     fun setFmt(v: Float) { fmt = ((v * 10).roundToInt() / 10f).coerceIn(-6f, 6f); vm.setAiFormant(fmt) }
-    Row(Modifier.padding(top = 14.dp)) { Text(tr("共振峰"), Modifier.weight(1f), fontSize = 14.sp)
-        Text(if (kotlin.math.abs(fmt) < 0.05f) tr("关") else "%+.1f".format(fmt), color = Summary) }
+    Row(Modifier.padding(top = 14.dp), verticalAlignment = Alignment.CenterVertically) { Text(tr("共振峰"), Modifier.weight(1f), fontSize = 14.sp)
+        val nudge = Modifier.size(30.dp).clip(RoundedCornerShape(8.dp)).background(MiuixTheme.colorScheme.secondaryContainer)
+        Box(nudge.clickable { setFmt(fmt - 0.1f); vm.commitAiTune() }, contentAlignment = Alignment.Center) { Text("−", color = MiuixTheme.colorScheme.onSecondaryContainer) }
+        Text(if (kotlin.math.abs(fmt) < 0.05f) tr("关") else "%+.1f".format(fmt), Modifier.width(52.dp), color = Summary, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Box(nudge.clickable { setFmt(fmt + 0.1f); vm.commitAiTune() }, contentAlignment = Alignment.Center) { Text("+", color = MiuixTheme.colorScheme.onSecondaryContainer) }
+    }
     Slider(value = fmt, onValueChange = { setFmt(it) }, valueRange = -6f..6f,
         onValueChangeFinished = { vm.commitAiTune() })
-    Text(tr("音高不变，只改声音的厚薄：往右更细更亮，往左更厚更沉。实验功能，默认 0"), fontSize = 12.sp, color = Summary)
+    Text(tr("音高不变，只改声音的厚薄：往右更细更亮，往左更厚更沉。按 −/+ 每次微调 0.1。实验功能，默认 0"), fontSize = 12.sp, color = Summary)
     var pl by remember(vm.aiResetGen.intValue) { mutableStateOf(vm.aiPhaseLock()) }
     SwitchPreference(checked = pl, onCheckedChange = { pl = it; vm.setAiPhaseLock(it) }, title = tr("相位锁定"),
         summary = tr("让每段合成的声音首尾相位接上，减轻块与块之间的轻微「嗒嗒」声。实验功能，切换会重新加载模型"))
@@ -931,6 +936,7 @@ private fun LazyListScope.aiPage(vm: MainViewModel, st: UiState, open: (String) 
     item {
         Row(verticalAlignment = Alignment.CenterVertically) {
             SmallTitle(tr("模型仓库"), Modifier.weight(1f))
+            TextButton(tr("扫描模型目录"), onClick = { vm.scanModelFolder(manual = true) }, modifier = Modifier.padding(end = 4.dp))
             IconButton(onClick = { vm.refreshRepo() }, enabled = !st.repoLoading, modifier = Modifier.padding(end = 12.dp)) {
                 Icon(MiuixIcons.Refresh, tr("刷新"))
             }
@@ -940,6 +946,7 @@ private fun LazyListScope.aiPage(vm: MainViewModel, st: UiState, open: (String) 
         Text(if (st.repoLoading) tr("正在获取…") else st.repoMsg, Modifier.padding(horizontal = 28.dp, vertical = 4.dp), fontSize = 13.sp, color = Summary)
     }
     if (st.repoModels.isNotEmpty()) item { RepoTabs(vm, st) }
+    item { VmSiteSection(vm, st) }
     val shown = repoFiltered(st).filter { it.gender == st.repoTab }
     if (st.repoModels.isNotEmpty() && shown.isEmpty()) item {
         Text(if (st.repoQuery.isNotBlank()) tr("没有找到「{0}」", st.repoQuery.trim()) else tr("这个分类下还没有模型"), Modifier.padding(horizontal = 28.dp, vertical = 8.dp), fontSize = 13.sp, color = Summary)
@@ -974,6 +981,43 @@ private fun LazyListScope.aiPage(vm: MainViewModel, st: UiState, open: (String) 
         Card(Modifier.fillMaxWidth().padding(PagePad)) {
             ArrowPreference(title = tr("文件变声"), summary = tr("导入或录制音频整段转换，基于 RVC 合成"), onClick = { open("file") })
             ArrowPreference(title = tr("文字转语音"), summary = tr("输入文字合成语音，基于 GPT-SoVITS 合成"), onClick = { open("tts") })
+        }
+    }
+}
+
+/** voice-models.com：搜索 + 直接下载（名字完全按站点显示的原文，不加不减） */
+@Composable
+private fun VmSiteSection(vm: MainViewModel, st: UiState) {
+    var open by remember { mutableStateOf(false) }
+    Card(Modifier.fillMaxWidth().padding(PagePad)) {
+        ArrowPreference(
+            title = tr("voice-models.com"),
+            summary = if (open) tr("按站点的原标题显示，点一下直接下载到本机") else tr("再搜 30,000+ 个音色（RVC）"),
+            onClick = { open = !open }
+        )
+        if (open) {
+            TextField(
+                value = st.vmQuery, onValueChange = { vm.vmSearch(it) },
+                label = tr("搜索（例如 thai、anime、ชื่อนักร้อง）"), singleLine = true,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)
+            )
+            if (st.vmBusy) Text(tr("正在搜索…"), Modifier.padding(horizontal = 28.dp, vertical = 4.dp), fontSize = 13.sp, color = Summary)
+            if (!st.vmBusy && st.vmQuery.isNotBlank() && st.vmItems.isEmpty())
+                Text(tr("没有找到「{0}」", st.vmQuery.trim()), Modifier.padding(horizontal = 28.dp, vertical = 8.dp), fontSize = 13.sp, color = Summary)
+            for (v in st.vmItems) {
+                val busy = st.dlId == v.id
+                Column(Modifier.fillMaxWidth().clickable { vm.vmDownload(v) }.padding(horizontal = 24.dp, vertical = 8.dp)) {
+                    Text(v.name, fontSize = 14.sp, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
+                    Text(
+                        when {
+                            busy -> tr("正在下载 {0}%", (st.dlProgress * 100).toInt())
+                            v.sizeText.isNotBlank() -> v.sizeText + " · " + if (v.direct) tr("点击下载") else tr("แตะเพื่อเปิดหน้าเว็บ")
+                            else -> if (v.direct) tr("点击下载") else tr("แตะเพื่อเปิดหน้าเว็บ")
+                        },
+                        fontSize = 12.sp, color = Summary
+                    )
+                }
+            }
         }
     }
 }
@@ -1751,6 +1795,15 @@ private fun LazyListScope.settingsPage(vm: MainViewModel, st: UiState, open: (St
             SwitchPreference(checked = st.liveFloat, onCheckedChange = { vm.setLiveFloat(it) }, title = tr("悬浮窗开关"),
                 summary = tr("单击展开 · 双击打开 App · 长按关闭"))
             if (st.liveFloat) FloatLookSettings()
+            // 按音色参数：全自动（改一下就存、换音色自动套回来，没设过就用默认值）
+            if (st.liveVoice.isNotBlank()) {
+                val curV = st.liveVoice
+                val saved = vm.voiceProfileSaved(curV)
+                ArrowPreference(
+                    title = tr("按音色自动保存"),
+                    summary = if (saved) tr("已自动保存 · {0}", vm.voiceLabel(curV)) else tr("此音色还没设过，用默认值") + " · " + vm.voiceLabel(curV),
+                    onClick = { })
+            }
         }
         }
     }
@@ -1784,6 +1837,28 @@ private fun LazyListScope.settingsPage(vm: MainViewModel, st: UiState, open: (St
             ArrowPreference(title = tr("日志"), summary = tr("查看、筛选、导出日志"), onClick = { open("logs") })
             ArrowPreference(title = tr("音频还原"), summary = tr("应用没声音时点这里还原"), onClick = { vm.repairAudio() })
             ArrowPreference(title = tr("停止注入"), summary = tr("变声停不下来时点这里"), onClick = { vm.forceStopInjectors() })
+            // ตัวเร่ง ONNX Runtime (r21): ทางเดียวที่จะได้ NPU/GPU ของ MediaTek ผ่าน NNAPI
+            var epPick by remember { mutableStateOf(false) }
+            val epNow = vm.epMode()
+            ArrowPreference(title = tr("ตัวเร่งการประมวลผล (ทดลอง)"),
+                summary = when (epNow) {
+                    "nnapi" -> "NNAPI (NPU/GPU ตามระบบ) · " + tr("ต้องเริ่มแปลงเสียงใหม่จึงจะมีผล")
+                    "xnnpack" -> "XNNPACK · " + tr("ต้องเริ่มแปลงเสียงใหม่จึงจะมีผล")
+                    else -> "CPU / NEON · " + tr("ต้องเริ่มแปลงเสียงใหม่จึงจะมีผล")
+                }, onClick = { epPick = true })
+            if (epPick) WindowDialog(show = true, title = tr("ตัวเร่งการประมวลผล (ทดลอง)"), onDismissRequest = { epPick = false }) {
+                Text(tr("เลือกตัวเร่งของ ONNX Runtime: cpu = NEON ล้วน (เสถียรสุด) · xnnpack = เร็วขึ้นบนบางชิป · nnapi = ให้ระบบเลือก NPU/GPU (Dimensity มักตกกลับเป็น CPU) แล้วแต่เครื่อง"), fontSize = 13.sp)
+                for (opt in listOf("cpu", "xnnpack", "nnapi")) {
+                    Row(Modifier.fillMaxWidth().clickable { vm.setEpMode(opt); epPick = false }.padding(vertical = 10.dp)) {
+                        Text(
+                            opt + if (epNow == opt) "  ✓" else "",
+                            fontSize = 15.sp,
+                            color = if (epNow == opt) MiuixTheme.colorScheme.primary else MiuixTheme.colorScheme.onSurfaceContainer
+                        )
+                    }
+                }
+                Text(tr("ต้องเริ่มแปลงเสียงใหม่จึงจะมีผล"), fontSize = 12.sp, color = Summary)
+            }
             var askReset by remember { mutableStateOf(false) }
             ArrowPreference(title = tr("重置换源"), summary = tr("某个应用一直没声音时点这里重试"), onClick = { askReset = true })
             if (askReset) WindowDialog(show = true, title = tr("重置换源"), onDismissRequest = { askReset = false }) {
@@ -1863,8 +1938,8 @@ private fun ThemePage(ui: UiPrefs) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         SmallTitle(tr("语言"))
         Card(Modifier.fillMaxWidth().padding(PagePad)) {
-            WindowDropdownPreference(items = listOf(tr("跟随系统"), "简体中文", "English"),
-                selectedIndex = com.taocrypt.micmask.I18n.lang.coerceIn(0, 2), title = tr("界面语言"),
+            WindowDropdownPreference(items = listOf(tr("跟随系统"), "简体中文", "English", "ไทย"),
+                selectedIndex = com.taocrypt.micmask.I18n.lang.coerceIn(0, 3), title = tr("界面语言"),
                 summary = tr("日志始终为中文"),
                 onSelectedIndexChange = { v ->
                     if (v != com.taocrypt.micmask.I18n.lang) {

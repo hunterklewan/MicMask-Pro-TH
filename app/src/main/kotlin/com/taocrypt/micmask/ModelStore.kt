@@ -54,6 +54,9 @@ object ModelStore {
     // ---------------------------------------------------------------- 多音色
     /** 实时音色文件：<音色>_stream[_b50]_<qdq|fp32|d8>.onnx；DEFAULT_VOICE 是内部标准名（历史沿用，仅作文件名约定） */
     val VOICE_RE = Regex("^(.+?)_stream(_b50)?_(qdq|fp32|d8|compat)\\.onnx$")
+    /** 文件名/清单 id → 合法音色 id（和 PthConvert 的清洗规则一致） */
+    fun voiceId(raw: String): String =
+        raw.substringBeforeLast('.').replace(Regex("[^\\p{L}\\p{N}-]+"), "_").trim('_').ifEmpty { "voice" }
     /** 音色的检索索引（由 RVC .index 转成 ATRIIDX1）：<音色>_stream_index.bin */
     val INDEX_RE = Regex("^(.+?)_stream_index\\.bin$")
     const val LIVE_INDEX = "atri48_stream_index.bin"
