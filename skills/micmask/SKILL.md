@@ -11,7 +11,7 @@ description: >-
 
 ## 0. EVERY TURN: check for a new upstream version first
 
-Before answering anything about MicMask, run `bash ~/mm_vcheck.sh` (prints the latest upstream release tag, the fork's current `versionName`, and how many versions behind). If it is newer, mention it and offer/do the rebase. A background watcher (`~/mm_watch.sh`, every 10 min, log `~/mm_watch.log`) also prints `🔔 มีเวอร์ชันใหม่: <tag>` and pushes a Termux notification; start it with `nohup setsid bash ~/mm_watch.sh >> ~/mm_watch.log 2>&1 &`, stop with `pkill -f mm_watch.sh`.
+Before answering anything about MicMask, run `bash ~/mm_vcheck.sh` (prints the latest upstream release tag, the fork's current `versionName`, and how many versions behind). If it is newer, mention it and offer/do the rebase. A background watcher (`~/mm_watch.sh`, every 60 min, log `~/mm_watch.log`) also prints `🔔 มีเวอร์ชันใหม่: <tag>` and pushes a Termux notification; start it with `nohup setsid bash ~/mm_watch.sh >> ~/mm_watch.log 2>&1 &`, stop with `pkill -f 'bash /data/data/com.termux/files/home/mm_watch.sh'` (a plain `pkill -f mm_watch.sh` also kills your own shell because the command line matches).
 
 
 > This is the **only** MicMask skill. Older `micmask-android-builder` was merged into this file.
