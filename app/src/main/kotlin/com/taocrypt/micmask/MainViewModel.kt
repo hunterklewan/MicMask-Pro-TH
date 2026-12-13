@@ -2038,7 +2038,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val arch = QnnPack.deviceArch()
         val mtk = runCatching { MtkVocoder.soc() }.getOrDefault(soc)
         val voc = when (aiVocoder()) { 1 -> "ORT"; 2 -> "NEON fp16"; 3 -> "NPU"; else -> tr("\u81ea\u52a8") }
-        val b = _state.value.liveBench
+        val b = com.taocrypt.micmask.benchText(_state.value.liveBench)
         return tr("SoC {0} \u00b7 \u58f0\u7801\u5668 {1} \u00b7 HuBERT NPU {2}", soc, voc,
                 if (aiHubNpu()) tr("\u5f00") else tr("\u5173")) +
             (arch?.let { " \u00b7 HTP $it" } ?: "") + " \u00b7 " + mtk + (if (b.isNotEmpty()) "\n$b" else "")
