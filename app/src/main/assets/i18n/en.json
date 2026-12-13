@@ -2202,5 +2202,9 @@
   "กำลังเปิดช่องไมค์ (แปลงเสียง)…": "Opening the mic channel (voice changer)…",
   "ตัวเร่งการประมวลผล (ทดลอง)": "Compute accelerator (experimental)",
   "เลือกตัวเร่งของ ONNX Runtime: cpu = NEON ล้วน (เสถียรสุด) · xnnpack = เร็วขึ้นบนบางชิป · nnapi = ให้ระบบเลือก NPU/GPU (Dimensity มักตกกลับเป็น CPU) แล้วแต่เครื่อง": "Choose the ONNX Runtime execution provider: cpu = pure NEON (most stable) · xnnpack = faster on some chips · nnapi = let the system pick NPU/GPU (on Dimensity it usually falls back to CPU)",
-  "ต้องเริ่มแปลงเสียงใหม่จึงจะมีผล": "Takes effect when voice changing is restarted"
+  "ต้องเริ่มแปลงเสียงใหม่จึงจะมีผล": "Takes effect when voice changing is restarted",
+  "SoC {0} · 声码器 {1} · HuBERT NPU {2}": "SoC {0} · vocoder {1} · HuBERT NPU {2}",
+  "当前没有开 NPU": "NPU is off right now",
+  "✓ NPU 已接管变声（点徽章看详情）": "✓ NPU took over the voice changer (tap the badge for details)",
+  "✗ NPU 未生效，已退回 CPU（点徽章看原因）": "✗ NPU did not take effect, back on CPU (tap the badge for the reason)"
 }

@@ -99,6 +99,8 @@ class LiveFloatService : Service() {
     private var musicProg: TextView? = null
     private lateinit var aiRow: LinearLayout
     private var lastSfxKey = ""
+    /** 上次显示的 NPU 徽章：变化时才弹一次提示 */
+    private var lastBadge = ""
     private var lastMusicKey = ""
     private var lastAiKey = ""
     private var lastPresetKey = ""
@@ -551,6 +553,24 @@ class LiveFloatService : Service() {
                 val name = if (pf == com.taocrypt.micmask.AiPostFx.CARD) tr("声卡") else if (pf == com.taocrypt.micmask.AiPostFx.NORMAL) tr("普通") else tr("后期")
                 modeRow.addView(chip(name, if (pf != 0) ACCENT else 0x33FFFFFF, R1) { if (vm == null) openApp() else vm.toggleAiPostFx() })
             }
+            // NPU 徽章（验收点）：一眼看出 NPU 有没有在用，点一下看详情
+            val badge = runCatching { vm?.npuBadge() }.getOrNull() ?: "NPU —"
+            val badgeBg = when {
+                badge.contains("✓") -> 0xFF1B7F3B.toInt()
+                badge.contains("✗") -> 0xFFB3261E.toInt()
+                badge.contains("〜") -> 0x553482FF
+                else -> 0x33FFFFFF
+            }
+            // 徽章变化时弹一次：不用盯着也知道 NPU 到底接没接管
+            if (badge != lastBadge) {
+                if (badge.contains("✓")) toast("✓ NPU 已接管变声（点徽章看详情）")
+                else if (badge.contains("✗")) toast("✗ NPU 未生效，已退回 CPU（点徽章看原因）")
+                lastBadge = badge
+            }
+            modeRow.addView(chip(badge, badgeBg, R1) {
+                val d = runCatching { vm?.npuDetail() }.getOrNull()
+                toast(if (d.isNullOrBlank()) "当前没有开 NPU" else d)
+            })
         }
         fitDefaultWidth()
         // 语音包

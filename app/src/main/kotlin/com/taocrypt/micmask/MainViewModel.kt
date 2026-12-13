@@ -2015,6 +2015,34 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun npuArch(): String? = QnnPack.deviceArch()
     /** 天玑 NPU 声码器（LiteRT，测试中）：不用下载组件，天玑 + Android 12 及以上就显示 */
     fun mtkNpu(): Boolean = runCatching { com.taocrypt.micmask.MtkVocoder.supported }.getOrDefault(false)
+
+    // ---- 悬浮窗上的 NPU 徽章：一眼看出 NPU 到底有没有在用（不用点进 App 翻高级设置）
+    /** ✓ 在用 · 〜 准备中 · ✗ 退回 CPU · — 没开 NPU */
+    fun npuBadge(): String {
+        val st = _state.value
+        val want = aiVocoder() == 3 || aiHubNpu()
+        if (!want) return "NPU \u2014"
+        val b = st.liveBench
+        val onNpu = b.contains("NPU 声码器") || b.contains("NPU\uff09") || b.contains("NPU)")
+        val failed = b.contains("\u672a\u8fc7") || b.contains("\u6821\u9a8c")
+        return when {
+            st.liveOn && onNpu && !failed -> "NPU \u2713"
+            st.liveOn && !onNpu -> "NPU \u2717"
+            else -> "NPU \u301c"
+        }
+    }
+
+    /** 徽章点一下弹出来的详情：SoC、声码器、HuBERT、HTP 架构和最近一次测速摘要 */
+    fun npuDetail(): String {
+        val soc = QnnPack.deviceSoc() ?: "?"
+        val arch = QnnPack.deviceArch()
+        val mtk = runCatching { MtkVocoder.soc() }.getOrDefault(soc)
+        val voc = when (aiVocoder()) { 1 -> "ORT"; 2 -> "NEON fp16"; 3 -> "NPU"; else -> tr("\u81ea\u52a8") }
+        val b = _state.value.liveBench
+        return tr("SoC {0} \u00b7 \u58f0\u7801\u5668 {1} \u00b7 HuBERT NPU {2}", soc, voc,
+                if (aiHubNpu()) tr("\u5f00") else tr("\u5173")) +
+            (arch?.let { " \u00b7 HTP $it" } ?: "") + " \u00b7 " + mtk + (if (b.isNotEmpty()) "\n$b" else "")
+    }
     /** 系统权限模式下注入服务就在 App 进程里，才认 App 内部备用目录（Shizuku / ROOT 的 shell 进程读不了） */
     private fun npuDirs(arch: String) = QnnPack.appDirs(ctx, arch, allowInternal = com.taocrypt.micmask.inject.MicInjector.privMode)
     /** 每次现查（外部 / 备用目录被清理软件删掉后界面回到「未下载」） */
