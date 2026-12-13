@@ -16,6 +16,23 @@ class MainActivity : ComponentActivity() {
 
     private var vmRef: MainViewModel? = null
 
+    /** ผลตอบรับการขอ consent แคปเสียงเครื่อง (MediaProjection) */
+    private val captureLauncher = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()) { res ->
+        val data = res.data
+        if (res.resultCode == RESULT_OK && data != null) {
+            val mpm = getSystemService(android.media.projection.MediaProjectionManager::class.java)
+            val proj = runCatching { mpm.getMediaProjection(res.resultCode, data) }.getOrNull()
+            if (proj != null) {
+                // ต้องมี foreground service ชนิด mediaProjection ก่อนเริ่มอัด
+                com.taocrypt.micmask.LiveFloatService.startForCapture(applicationContext)
+                val ok = com.taocrypt.micmask.capture.DeviceAudio.start(applicationContext, proj, com.taocrypt.micmask.yt.YtMusic.gain)
+                android.widget.Toast.makeText(this, if (ok) tr("已开始抓取本机声音 · 可直接播放其他应用的歌") else com.taocrypt.micmask.capture.DeviceAudio.status, android.widget.Toast.LENGTH_LONG).show()
+            }
+        } else {
+            android.widget.Toast.makeText(this, tr("未允许抓取声音"), android.widget.Toast.LENGTH_SHORT).show()
+        }
+    }
+
     /** 首帧画完前一直保留启动页，避免露出空白窗口 */
     @Volatile private var firstFrame = false
 
@@ -60,6 +77,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun handleIntent(i: android.content.Intent?) {
+        if (i?.getBooleanExtra("req_capture", false) == true) {
+            // ขอ consent แคปเสียงเครื่อง (MediaProjection) ให้ฟีเจอร์เพลง/แคปเสียง
+            runCatching {
+                val mpm = getSystemService(android.media.projection.MediaProjectionManager::class.java)
+                captureLauncher.launch(mpm.createScreenCaptureIntent())
+            }
+        }
         if (i?.getBooleanExtra("open_update", false) == true) com.taocrypt.micmask.update.Updater.dialog.value = true
         // 从 QQ/微信/文件管理器「分享」或「打开方式」进来（借鉴 mobile-rvc）：交给界面按扩展名分流
         val uris = when (i?.action) {

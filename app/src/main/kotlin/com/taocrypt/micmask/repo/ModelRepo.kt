@@ -270,9 +270,12 @@ object ModelRepo {
         return Manifest(files(root.optJSONArray("base")), models, sounds, tts, files(root.optJSONArray("file")), pitch, previewSource = previewSource)
     }
 
-    /** 本地是否已装该音色（至少一个合成器文件在） */
-    fun installed(ctx: Context, m: RModel): Boolean =
-        m.files.any { ModelStore.locate(ctx, it.name) != null }
+    /** 本地是否已装该音色（至少一个合成器文件在，或已经转换出 <id>_stream_*.onnx） */
+    fun installed(ctx: Context, m: RModel): Boolean {
+        if (m.files.any { ModelStore.locate(ctx, it.name) != null }) return true
+        val id = ModelStore.voiceId(m.id)
+        return ModelStore.voices(ctx).any { it == id || it.startsWith("${id}_") }
+    }
 
     /** 已装音色里本机缺的合成器文件（如只下到 b50、缺标准档）；未装时返回空 */
     fun missing(ctx: Context, m: RModel): List<RFile> {
@@ -294,7 +297,8 @@ object ModelRepo {
         if (onlyMissing) L.i("补全音色 ${m.id}：缺 ${need.joinToString { it.name }}")
         for (f in need) {
             val okName = f.name == f.name.substringAfterLast('/') &&
-                (f.name in ModelStore.required || f.name in ModelStore.optional || ModelStore.VOICE_RE.matches(f.name))
+                (f.name in ModelStore.required || f.name in ModelStore.optional || ModelStore.VOICE_RE.matches(f.name) ||
+                    listOf(".pth", ".index", ".index.bin", ".zip").any { f.name.lowercase().endsWith(it) })
             require(okName) { tr("清单里的文件名不合法：{0}", f.name) }
         }
         val total = need.sumOf { it.size }.coerceAtLeast(1L)

@@ -267,3 +267,17 @@ VB-CABLE A+B、C+D 不可分发，MicMask 不附带。VB-CABLE 不是 GPL 软件
 ## RVC 性能测试人声
 
 `core/src/main/resources/micmask/bench-speech.wav` 取自 John F. Kennedy 于 1961 年 1 月 20 日发表的就职演说录音，由 John F. Kennedy Presidential Library and Museum 收藏。音频来源页将录音标为美国联邦政府公共领域作品。节选原录音的 94.300 至 100.300 秒，重采样为 48 kHz 单声道 PCM16，首尾各淡化 5 ms 供循环回放。[录音来源与权利说明](https://commons.wikimedia.org/wiki/File:JFK_inaugural_address.ogg)
+
+### NewPipeExtractor（fork ไทย r2 ขึ้นไป — ฟีเจอร์เพลง YouTube）
+
+- [TeamNewPipe/NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) `v0.27.1` — **GNU GPL v3.0 or later**
+  ใช้เพียงเพื่อค้นหาและดึง URL ของแทร็กเสียงจาก YouTube (ใช้เฉพาะการค้นหา/รับ URL ของแทร็กเสียงเท่านั้น) (ไม่มีการรวมเนื้อหาใด ๆ) — ซอร์สโค้ดของไลบรารีได้จากลิงก์ด้านบน
+- ไลบรารีที่ NewPipeExtractor พึ่งพา (ดึงจาก Maven ตามที่ประกาศใน POM):
+  - `com.github.TeamNewPipe:nanojson` — MIT
+  - `org.jsoup:jsoup` — MIT
+  - `org.mozilla:rhino` — MPL-2.0
+  - `com.google.protobuf:protobuf-javalite` — BSD-3-Clause
+  - `com.google.code.findbugs:jsr305` — Apache-2.0
+
+การใช้งานฟีเจอร์นี้ต้องเป็นไปตามข้อกำหนดของ YouTube และกฎหมายลิขสิทธิ์ — ใช้กับเนื้อหาที่ผู้ใช้มีสิทธิ์เท่านั้น
+MicMask ไทยฟอร์กไม่มีการบันทึก เผยแพร่ หรือฝังเนื้อหาที่มีลิขสิทธิ์ใด ๆ และไม่มีส่วนเกี่ยวข้องกับ YouTube/Google
