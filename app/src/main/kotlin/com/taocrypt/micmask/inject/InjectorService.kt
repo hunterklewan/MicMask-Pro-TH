@@ -1657,7 +1657,10 @@ class InjectorService : Binder {
             return
         }
         if (since == 0L) return
-        val held = (now - since) / 1_000_000; val idle = (now - lockProgressNs) / 1_000_000
+        // 天玑 NPU 的 CompiledModel 编译是一次静默的阻塞调用（首次十几到几十秒），编译期间每 2 s 有心跳，
+        // 否则这里会误判卡死并重启注入进程（EnginePulse 最多心跳 180 s，真死锁仍会被判）
+        val prog = maxOf(lockProgressNs, com.taocrypt.micmask.EnginePulse.stampNs())
+        val held = (now - since) / 1_000_000; val idle = (now - prog) / 1_000_000
         if (held < ENGINE_STUCK_MS || idle < ENGINE_STUCK_MS) return
         engineStuck = true; engineStuckNs = now
         val h = lockHolder
