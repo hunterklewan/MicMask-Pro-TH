@@ -88,6 +88,8 @@ class InjectorService : Binder {
         }
         muteG = g
     }
+    /** true = ตัดเสียงไมค์เราตอนมิกซ์ (เหลือแค่เสียง AI/เพลง) */
+    @Volatile private var muteVoice = false
     /** 语音包混音：在效果链之后叠加（音乐/音效不吃变声效果），软限幅防爆 */
     private fun mixSfx(buf: FloatArray, n: Int) {
         val a = sfx ?: return
@@ -95,10 +97,47 @@ class InjectorService : Binder {
         val g = sfxGain / 32768f
         for (i in 0 until n) {
             if (p >= a.size) { if (sfxLoop) p = 0 else { sfx = null; break } }
-            val y = buf[i] + a[p++] * g
-            buf[i] = if (y > 0.95f) 0.95f + (y - 0.95f) / (1f + (y - 0.95f) * 20f) else if (y < -0.95f) -0.95f + (y + 0.95f) / (1f - (y + 0.95f) * 20f) else y
+            buf[i] = soft(buf[i] + a[p++] * g)
         }
         sfxPos = p
+    }
+
+    private fun soft(y: Float): Float =
+        if (y > 0.95f) 0.95f + (y - 0.95f) / (1f + (y - 0.95f) * 20f)
+        else if (y < -0.95f) -0.95f + (y + 0.95f) / (1f - (y + 0.95f) * 20f) else y
+
+    // ---------------------------------------------------------------- 外部音源（2.1.1-alpha.14-th-profiles-r2）
+    /** 外部 PCM 混音队列：AI 说话 / 音乐按块推入，同样在效果链之后叠加，不占文件、不吃内存 */
+    private val musicQ = java.util.ArrayDeque<ShortArray>()
+    private var musicPos = 0
+    private var musicGain = 1f
+    private var musicQueued = 0
+
+    private fun musicQueuedMs(): Int = synchronized(musicQ) { musicQueued * 1000 / SR }
+
+    private fun pushMusic(a: ShortArray) {
+        synchronized(musicQ) {
+            // 最多留 5 s：AI / 音乐推得太快时丢最旧的块，不把延迟越堆越长
+            while (musicQueued + a.size > SR * 5 && musicQ.size > 1) {
+                musicQueued -= musicQ.removeFirst().size
+                musicPos = 0
+            }
+            musicQ.addLast(a); musicQueued += a.size
+        }
+    }
+
+    private fun mixMusic(buf: FloatArray, n: Int) {
+        var i = 0
+        synchronized(musicQ) {
+            val g = musicGain / 32768f
+            while (i < n) {
+                val head = musicQ.peekFirst() ?: break
+                if (musicPos >= head.size) { musicQ.removeFirst(); musicPos = 0; continue }
+                val take = minOf(n - i, head.size - musicPos)
+                for (j in 0 until take) buf[i + j] = soft(buf[i + j] + head[musicPos + j] * g)
+                musicPos += take; i += take; musicQueued -= take
+            }
+        }
     }
 
     companion object {
@@ -206,6 +245,15 @@ class InjectorService : Binder {
         const val GUARD_STUCK_NOREC_MS = 10 * 60_000L
         /** 空闲时这么久没有 App 事务、App 进程又没被冻结 → 视为孤儿进程，退出（App 连着时每秒拉日志，不会触发） */
         const val GUARD_BEAT_IDLE_MS = 180_000L
+        /**
+         * 外部音源（AI 说话 / 音乐，fork r2）：PCM(byte[] s16le 48k 单声道) + 音量(float) → 回队列毫秒。
+         * 由 [TX_MUSIC_STOP] 清空；[TX_MUSIC_BUF] 只查队列。混在效果链之后，不写文件。
+         */
+        const val TX_MUSIC_PUSH = 40
+        const val TX_MUSIC_STOP = 41
+        const val TX_MUSIC_BUF = 42
+        /** AI 模式「ไม่เอาสียงเรา」: ปิดไมค์ฝั่งเรา ส่งเฉพาะเสียงภายนอก (AI พูด/เพลง) */
+        const val TX_MUTE_VOICE = 43
         /** 实时变声写注入轨道单次最多等这么久（alpha.4 小米实测正常阻塞写 p50≈45ms、偶发 ≤ 340ms） */
         const val WRITE_WAIT_MS = 400L
         /** 已判定卡住后每次写只等这么久，主循环继续按麦克风节拍跑 */
@@ -735,6 +783,31 @@ class InjectorService : Binder {
                 }
                 TX_SFX_STOP -> {
                     sfx = null
+                    reply?.writeNoException()
+                    return true
+                }
+                TX_MUSIC_PUSH -> {
+                    val bytes = data.createByteArray() ?: ByteArray(0)
+                    musicGain = data.readFloat().coerceIn(0f, 2f)
+                    val n = bytes.size / 2
+                    if (n > 0) pushMusic(ShortArray(n) { i -> ((bytes[2 * i].toInt() and 0xff) or (bytes[2 * i + 1].toInt() shl 8)).toShort() })
+                    reply?.writeNoException()
+                    reply?.writeInt(musicQueuedMs())
+                    return true
+                }
+                TX_MUSIC_STOP -> {
+                    synchronized(musicQ) { musicQ.clear(); musicPos = 0; musicQueued = 0 }
+                    reply?.writeNoException()
+                    return true
+                }
+                TX_MUSIC_BUF -> {
+                    reply?.writeNoException()
+                    reply?.writeInt(musicQueuedMs())
+                    return true
+                }
+                TX_MUTE_VOICE -> {
+                    muteVoice = data.readInt() == 1
+                    slog('I', "本机声音 " + (if (muteVoice) "已静音（只送外部音源）" else "恢复送出"))
                     reply?.writeNoException()
                     return true
                 }
@@ -1927,7 +2000,10 @@ class InjectorService : Binder {
             return
         }
         if (since == 0L) return
-        val held = (now - since) / 1_000_000; val idle = (now - lockProgressNs) / 1_000_000
+        // 天玑 NPU 的 CompiledModel 编译是一次静默的阻塞调用（首次十几到几十秒），编译期间每 2 s 有心跳，
+        // 否则这里会误判卡死并重启注入进程（EnginePulse 最多心跳 180 s，真死锁仍会被判）
+        val prog = maxOf(lockProgressNs, com.taocrypt.micmask.EnginePulse.stampNs())
+        val held = (now - since) / 1_000_000; val idle = (now - prog) / 1_000_000
         if (held < ENGINE_STUCK_MS || idle < ENGINE_STUCK_MS) return
         engineStuck = true; engineStuckNs = now
         val h = lockHolder
@@ -4550,7 +4626,7 @@ class InjectorService : Binder {
                     lastExt = fxBuf[hop - 1]
                     if (pk > VOICED_PEAK) lastVoicedNs = System.nanoTime()
                     applyMicMute(fxBuf, hop)
-                    fx.process(fxBuf, hop); voiceTap(fxBuf, hop); mixSfx(fxBuf, hop)
+                    fx.process(fxBuf, hop); voiceTap(fxBuf, hop); if (muteVoice) java.util.Arrays.fill(fxBuf, 0, hop, 0f); mixSfx(fxBuf, hop); mixMusic(fxBuf, hop)
                     for (i in 0 until hop) {
                         var v = (fxBuf[i] * 32767f).toInt().coerceIn(-32768, 32767)
                         if (v == 0) v = rnd.nextInt(5) - 2
@@ -4588,7 +4664,7 @@ class InjectorService : Binder {
                     fxBuf[i] = if (ratio == 1f) x else shifter.process(x, ratio)
                 }
                 applyMicMute(fxBuf, hop)
-                fx.process(fxBuf, hop); voiceTap(fxBuf, hop); mixSfx(fxBuf, hop)
+                fx.process(fxBuf, hop); voiceTap(fxBuf, hop); if (muteVoice) java.util.Arrays.fill(fxBuf, 0, hop, 0f); mixSfx(fxBuf, hop); mixMusic(fxBuf, hop)
                 for (i in 0 until hop) {
                     val y = fxBuf[i]
                     // 微弱抖动，避免出现整段纯 0（微信会判定录音异常）

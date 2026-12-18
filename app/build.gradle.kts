@@ -11,11 +11,11 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.taocrypt.micmask"
+        applicationId = "com.taocrypt.micmask.profiles"
         minSdk = 26
         targetSdk = 34
-        versionCode = 205
-        versionName = "2.1.4-alpha.13"
+        versionCode = 206
+        versionName = "2.1.4-alpha.13-th-profiles-r29"
         // Beacon 后台（公告 / 推荐位 / 匿名统计 / 反馈）：CI 从 Secrets 注入，源码与本地构建为空 → SDK 关闭
         fun env(k: String) = (System.getenv(k) ?: "").replace("\\", "").replace("\"", "")
         buildConfigField("String", "BEACON_URL", "\"${env("BEACON_URL")}\"")
@@ -169,6 +169,10 @@ dependencies {
     implementation("com.journeyapps:zxing-android-embedded:4.3.0") { isTransitive = false }
 
     testImplementation("junit:junit:4.13.2")
+
+    // YouTube 搜索 / 取音频流（fork r2）：NewPipeExtractor 是 Java 库、GPL-3.0（与 MicMask 同许可），
+    // 走 JitPack；依赖 nanojson / jsoup / rhino 随 POM 一起拉下来。执照见 NOTICE.md
+    implementation("com.github.TeamNewPipe:NewPipeExtractor:v0.27.1")
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
 

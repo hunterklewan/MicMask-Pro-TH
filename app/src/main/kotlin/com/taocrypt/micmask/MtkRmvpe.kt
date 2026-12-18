@@ -306,7 +306,8 @@ object MtkRmvpe {
             val opts = mapOf(Environment.Option.DispatchLibraryDir to lib, Environment.Option.CompilerPluginLibraryDir to lib)
             val env = runCatching { Environment.create(CacheCtx(cache), opts, true) }.getOrNull() ?: return false
             try {
-                val m = runCatching { CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) }
+                val m = runCatching { EnginePulse.aroundCompile("天玑 NPU 音高：预编译 ${tfl.name}") {
+                    CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } }
                     .onFailure { L.w("天玑 NPU 音高预编译失败（${it.message?.take(120)}），开始变声时再按原流程试"); cache.deleteRecursively() }.getOrNull() ?: return false
                 runCatching { m.close() }
             } finally { runCatching { env.close() } }
@@ -346,7 +347,8 @@ object MtkRmvpe {
         val held = MtkVocoder.loadGate(fresh, "天玑 NPU 音高")
         val opts = mapOf(Environment.Option.DispatchLibraryDir to lib, Environment.Option.CompilerPluginLibraryDir to lib)
         val env = try { Environment.create(CacheCtx(cache), opts, true) } catch (e: Throwable) { MtkVocoder.unloadGate(held); closeTail(tail); L.e("天玑 NPU 音高：LiteRT 环境创建失败", e); return null }
-        val m = try { CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } catch (e: Throwable) { MtkVocoder.unloadGate(held);
+        val m = try { EnginePulse.aroundCompile("天玑 NPU 音高：" + (if (fresh) "首次在手机上编译（约 4–40 s）" else "从缓存加载") + " ${tfl.name}（T=$t）") {
+            CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } } catch (e: Throwable) { MtkVocoder.unloadGate(held);
             runCatching { env.close() }; closeTail(tail); cache.deleteRecursively(); return bad("建模型失败（$soc）", e)
         }
         MtkVocoder.unloadGate(held)

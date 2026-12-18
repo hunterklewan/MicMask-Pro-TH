@@ -66,6 +66,9 @@ object ModelStore {
     // ---------------------------------------------------------------- 多音色
     /** 实时音色文件：<音色>_stream[_b50]_<qdq|fp32|d8>.onnx；DEFAULT_VOICE 是默认音色 ID（手机上默认音色的文件前缀），与标准名前缀 [SynthNames.CANON] 无关 */
     val VOICE_RE = Regex("^(.+?)_stream(_b50)?_(qdq|fp32|d8|compat)\\.onnx$")
+    /** 文件名/清单 id → 合法音色 id（和 PthConvert 的清洗规则一致） */
+    fun voiceId(raw: String): String =
+        raw.substringBeforeLast('.').replace(Regex("[^\\p{L}\\p{N}-]+"), "_").trim('_').ifEmpty { "voice" }
     /** 音色的检索索引（由 RVC .index 转成 ATRIIDX1）：<音色>_stream_index.bin */
     val INDEX_RE = Regex("^(.+?)_stream_index\\.bin$")
     /** MeanVC2 声纹音色：<音色>_mv2.emb（256 个浮点数，文本，提取声纹时生成） */

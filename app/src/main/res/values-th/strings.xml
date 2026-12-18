@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MicMask Pro TH</string>
+    <string name="share_label">MicMask Pro TH แชร์ / นำเข้า</string>
+    <string name="qq_watch_desc">เมื่อคุณกดค้าง “พูด” ใน QQ MicMask จะเล่นเสียงที่แปลงแล้วผ่านลำโพง เพื่อให้ไมโครโฟนของ QQ รับเสียงได้ ระบบจะทำงานเฉพาะหน้าจอบันทึกเสียงของ QQ และจะไม่อ่านเนื้อหาแชท</string>
+</resources>

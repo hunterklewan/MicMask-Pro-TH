@@ -373,7 +373,8 @@ object MtkHubert {
         val held = MtkVocoder.loadGate(fresh, "天玑 NPU HuBERT")
         val opts = mapOf(Environment.Option.DispatchLibraryDir to lib, Environment.Option.CompilerPluginLibraryDir to lib)
         val env = try { Environment.create(CacheCtx(cache), opts, true) } catch (e: Throwable) { MtkVocoder.unloadGate(held); L.e("天玑 NPU HuBERT：LiteRT 环境创建失败", e); return null }
-        val m = try { CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } catch (e: Throwable) { MtkVocoder.unloadGate(held);
+        val m = try { EnginePulse.aroundCompile("天玑 NPU HuBERT：" + (if (fresh) "首次在手机上编译（约 4–40 s）" else "从缓存加载") + " ${tfl.name}（dim=$dim）") {
+            CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } } catch (e: Throwable) { MtkVocoder.unloadGate(held);
             runCatching { env.close() }; cache.deleteRecursively(); return bad("建模型失败（$soc）", e)
         }
         MtkVocoder.unloadGate(held)

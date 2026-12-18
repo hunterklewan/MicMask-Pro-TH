@@ -427,7 +427,9 @@ object MtkVocoder {
         val opts = mapOf(Environment.Option.DispatchLibraryDir to lib, Environment.Option.CompilerPluginLibraryDir to lib)
         val env = try { Environment.create(CacheCtx(cache), opts, true) } catch (e: Throwable) { unloadGate(held); L.e("天玑 NPU 声码器：LiteRT 环境创建失败（libDir=$lib）", e); return null }
         val acc = runCatching { env.getAvailableAccelerators().toString() }.getOrDefault("?")
-        val m = try { CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } catch (e: Throwable) { unloadGate(held);
+        val what = if (fresh) "首次在手机上编译（约 4–40 s，编译期间自动延后卡死判定）" else "从缓存加载"
+        val m = try { EnginePulse.aroundCompile("天玑 NPU 声码器：$what ${tfl.name}（T=$t，加速器 $acc）") {
+            CompiledModel.create(tfl.path, CompiledModel.Options(Accelerator.NPU), env) } } catch (e: Throwable) { unloadGate(held);
             L.e("天玑 NPU 声码器：建模型失败（$soc，加速器 $acc），删缓存下次重试", e); runCatching { env.close() }; cache.deleteRecursively(); return null
         }
         unloadGate(held)
